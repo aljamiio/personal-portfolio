@@ -1,0 +1,191 @@
+
+/* =========================================
+   PERSONAL PORTFOLIO
+   DESIGN SYSTEM - CSS VARIABLES
+   ========================================= */
+
+/* =========================================
+   1. ROOT / DEFAULT THEME
+   ========================================= */
+
+:root {
+
+    /* -------------------------------------
+       BRAND COLORS
+       ------------------------------------- */
+
+    --color-primary: #026372;
+    --color-primary-light: #03899A;
+    --color-primary-dark: #014550;
+
+    --color-secondary: #0D9488;
+    --color-accent: #38BDF8;
+
+    /* -------------------------------------
+       DARK THEME COLORS (DEFAULT)
+       ------------------------------------- */
+
+    --color-background: #0B1120;
+    --color-surface: #111B2E;
+    --color-surface-elevated: #19263A;
+
+    --color-text-primary: #F1F5F9;
+    --color-text-secondary: #94A3B8;
+    --color-text-muted: #64748B;
+
+    --color-border: #263449;
+
+    /* -------------------------------------
+       STATUS COLORS
+       ------------------------------------- */
+
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+    --color-info: #38BDF8;
+
+    /* -------------------------------------
+       TYPOGRAPHY
+       ------------------------------------- */
+
+    --font-primary: "Inter", "Segoe UI", sans-serif;
+    --font-heading: "Inter", "Segoe UI", sans-serif;
+    --font-monospace: "Consolas", monospace;
+
+    /* Font Sizes */
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+
+    /* Font Weights */
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Line Heights */
+
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+
+    /* -------------------------------------
+       SPACING SYSTEM
+       ------------------------------------- */
+
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-5: 1.25rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-10: 2.5rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+    --spacing-20: 5rem;
+    --spacing-24: 6rem;
+
+    /* -------------------------------------
+       LAYOUT
+       ------------------------------------- */
+
+    --container-width: 1200px;
+    --container-padding: 1.5rem;
+
+    --header-height: 80px;
+
+    /* -------------------------------------
+       BORDER RADIUS
+       ------------------------------------- */
+
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+
+    /* -------------------------------------
+       SHADOWS
+       ------------------------------------- */
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+
+    --shadow-md:
+        0 4px 12px rgba(0, 0, 0, 0.18);
+
+    --shadow-lg:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+    --shadow-glow:
+        0 0 20px rgba(2, 99, 114, 0.25);
+
+    /* -------------------------------------
+       TRANSITIONS
+       ------------------------------------- */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+    --transition-slow: 500ms ease;
+
+    /* -------------------------------------
+       Z-INDEX SYSTEM
+       ------------------------------------- */
+
+    --z-index-base: 1;
+    --z-index-dropdown: 100;
+    --z-index-sticky: 200;
+    --z-index-fixed: 300;
+    --z-index-overlay: 400;
+    --z-index-modal: 500;
+    --z-index-tooltip: 600;
+
+    /* -------------------------------------
+       BREAKPOINTS
+       ------------------------------------- */
+
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+
+}
+
+/* =========================================
+   2. LIGHT THEME
+   ========================================= */
+
+[data-theme="light"] {
+
+    --color-background: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-surface-elevated: #F1F5F9;
+
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #475569;
+    --color-text-muted: #64748B;
+
+    --color-border: #E2E8F0;
+
+    --shadow-sm:
+        0 1px 3px rgba(15, 23, 42, 0.06);
+
+    --shadow-md:
+        0 4px 12px rgba(15, 23, 42, 0.08);
+
+    --shadow-lg:
+        0 10px 30px rgba(15, 23, 42, 0.10);
+
+    --shadow-glow:
+        0 0 20px rgba(2, 99, 114, 0.12);
+
+}
