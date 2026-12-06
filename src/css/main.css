@@ -5,12 +5,20 @@
    Purpose: Global Design Foundation
    ========================================= */
 
-/* 1. Import CSS Reset */
+
+/* =========================================
+   1. IMPORT CSS RESET
+========================================= */
+
 @import url("./reset.css");
 
 
-/* 2. Design Tokens */
+/* =========================================
+   2. DESIGN TOKENS
+========================================= */
+
 :root {
+
   /* Brand Colors */
   --color-primary: #026372;
   --color-primary-hover: #034D59;
@@ -77,8 +85,12 @@
 }
 
 
-/* 3. Dark Theme */
+/* =========================================
+   3. DARK THEME
+========================================= */
+
 [data-theme="dark"] {
+
   --color-background: #0B141B;
   --color-surface: #121F29;
   --color-surface-alt: #1A2B36;
@@ -98,7 +110,10 @@
 }
 
 
-/* 4. Global Body Styles */
+/* =========================================
+   4. GLOBAL BODY STYLES
+========================================= */
+
 body {
   font-family: var(--font-primary);
   font-size: var(--font-size-base);
@@ -114,7 +129,10 @@ body {
 }
 
 
-/* 5. Typography Foundation */
+/* =========================================
+   5. TYPOGRAPHY FOUNDATION
+========================================= */
+
 h1,
 h2,
 h3,
@@ -147,7 +165,10 @@ small {
 }
 
 
-/* 6. Global Links */
+/* =========================================
+   6. GLOBAL LINKS
+========================================= */
+
 a {
   color: var(--color-primary);
   transition: color var(--transition-fast);
@@ -158,7 +179,10 @@ a:hover {
 }
 
 
-/* 7. Layout Container */
+/* =========================================
+   7. LAYOUT CONTAINER
+========================================= */
+
 .container {
   width: 100%;
   max-width: var(--container-width);
@@ -167,7 +191,10 @@ a:hover {
 }
 
 
-/* 8. Section Foundation */
+/* =========================================
+   8. SECTION FOUNDATION
+========================================= */
+
 .section {
   padding-block: var(--spacing-4xl);
 }
@@ -182,7 +209,10 @@ a:hover {
 }
 
 
-/* 9. Utility Classes */
+/* =========================================
+   9. UTILITY CLASSES
+========================================= */
+
 .text-center {
   text-align: center;
 }
@@ -215,14 +245,20 @@ a:hover {
 }
 
 
-/* 10. Selection */
+/* =========================================
+   10. SELECTION
+========================================= */
+
 ::selection {
   color: #FFFFFF;
   background-color: var(--color-primary);
 }
 
 
-/* 11. Form Elements */
+/* =========================================
+   11. FORM ELEMENTS
+========================================= */
+
 input,
 textarea,
 select {
@@ -233,23 +269,58 @@ select {
 }
 
 
-/* 12. Accessibility */
+/* =========================================
+   12. ACCESSIBILITY
+========================================= */
+
+/* Keyboard Focus Visibility */
+
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 
 
-/* 13. Header & Navigation System */
+/* Skip Navigation Link */
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--container-padding);
+  z-index: 1100;
+
+  padding: var(--spacing-sm) var(--spacing-md);
+
+  color: #FFFFFF;
+  background-color: var(--color-primary);
+
+  border-radius: var(--radius-md);
+
+  font-weight: var(--font-semibold);
+  text-decoration: none;
+
+  transition: top var(--transition-fast);
+}
+
+/* Show Skip Link on Keyboard Focus */
+
+.skip-link:focus {
+  top: var(--spacing-sm);
+}
+
+
+/* =========================================
+   13. HEADER & NAVIGATION SYSTEM
+========================================= */
 
 /* Header */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
 
   width: 100%;
-
   background-color: var(--color-background);
   border-bottom: 1px solid var(--color-border);
 
@@ -261,7 +332,9 @@ select {
     box-shadow var(--transition-normal);
 }
 
+
 /* Navigation Container */
+
 .main-navigation {
   position: relative;
 
@@ -272,12 +345,13 @@ select {
   width: 100%;
   max-width: var(--container-width);
   min-height: 76px;
-
   margin-inline: auto;
   padding-inline: var(--container-padding);
 }
 
+
 /* Brand Logo */
+
 .logo {
   flex-shrink: 0;
 
@@ -295,7 +369,9 @@ select {
   color: var(--color-primary);
 }
 
+
 /* Navigation Links */
+
 .nav-list {
   order: 2;
 
@@ -313,7 +389,6 @@ select {
   position: relative;
 
   display: inline-block;
-
   padding-block: var(--spacing-sm);
 
   color: var(--color-text-muted);
@@ -324,11 +399,12 @@ select {
   text-decoration: none;
   white-space: nowrap;
 
-  transition:
-    color var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
+
 /* Navigation Hover Indicator */
+
 .nav-list a::after {
   position: absolute;
   bottom: 2px;
@@ -355,7 +431,9 @@ select {
   width: 100%;
 }
 
+
 /* Navigation Action Buttons */
+
 .navigation-actions {
   order: 3;
 
@@ -364,7 +442,9 @@ select {
   gap: var(--spacing-sm);
 }
 
+
 /* Theme Toggle */
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -402,7 +482,9 @@ select {
   line-height: 1;
 }
 
+
 /* Mobile Menu Toggle */
+
 .menu-toggle {
   display: none;
 
@@ -431,7 +513,9 @@ select {
   background-color: var(--color-surface-alt);
 }
 
+
 /* Hamburger Icon */
+
 .menu-icon {
   display: flex;
   flex-direction: column;
@@ -457,7 +541,9 @@ select {
     opacity var(--transition-fast);
 }
 
+
 /* Hamburger to Close Animation */
+
 .menu-toggle[aria-expanded="true"] .menu-icon span:first-child {
   transform: translateY(7px) rotate(45deg);
 }
@@ -471,9 +557,12 @@ select {
 }
 
 
-/* 14. Responsive Design */
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
 
 /* Tablets and Mobile Devices */
+
 @media (max-width: 768px) {
 
   :root {
@@ -484,17 +573,23 @@ select {
     padding-block: var(--spacing-3xl);
   }
 
+
   /* Navigation Layout */
+
   .main-navigation {
     min-height: 70px;
   }
 
+
   /* Show Mobile Menu Button */
+
   .menu-toggle {
     display: inline-flex;
   }
 
+
   /* Mobile Navigation Panel */
+
   .nav-list {
     position: absolute;
     top: 100%;
@@ -532,7 +627,9 @@ select {
       border-color var(--transition-normal);
   }
 
+
   /* Open Mobile Navigation */
+
   .main-navigation.is-menu-open .nav-list {
     max-height: 480px;
 
@@ -541,14 +638,15 @@ select {
     visibility: visible;
 
     border-bottom-color: var(--color-border);
-
     box-shadow: var(--shadow-md);
 
     opacity: 1;
     transform: translateY(0);
   }
 
+
   /* Mobile Navigation Links */
+
   .nav-list li {
     width: 100%;
   }
@@ -574,7 +672,10 @@ select {
 }
 
 
-/* Small Mobile Devices */
+/* =========================================
+   15. SMALL MOBILE DEVICES
+========================================= */
+
 @media (max-width: 480px) {
 
   :root {
@@ -606,7 +707,10 @@ select {
 }
 
 
-/* 15. Reduced Motion Accessibility */
+/* =========================================
+   16. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
 
   *,
