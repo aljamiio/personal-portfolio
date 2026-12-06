@@ -15,40 +15,39 @@
 
     <!-- SEO Metadata -->
     <meta name="description"
-        content="Explore my personal portfolio showcasing my professional profile, technical skills, projects, academic background, and achievements.">
+        content="Explore the personal portfolio of Md. Jubayer Al Jami, showcasing software development skills, projects, academic background, and professional journey.">
 
-    <meta name="author" content="Your Name">
+    <meta name="author" content="Md. Jubayer Al Jami">
 
     <meta name="robots" content="index, follow">
 
     <!-- Browser Theme Color -->
     <meta name="theme-color" content="#026372">
 
+    <!-- Color Scheme -->
+    <meta name="color-scheme" content="light dark">
+
     <!-- Open Graph Metadata -->
     <meta property="og:type" content="website">
 
-    <meta property="og:title" content="Your Name | Personal Portfolio">
+    <meta property="og:title" content="Md. Jubayer Al Jami | Personal Portfolio">
 
     <meta property="og:description"
         content="Explore my professional portfolio, technical skills, projects, education, and achievements.">
 
-
-    <!-- =========================================
-         2. PAGE TITLE
-    ========================================== -->
-
-    <title>Your Name | Personal Portfolio</title>
+    <!-- Page Title -->
+    <title>Md. Jubayer Al Jami | Personal Portfolio</title>
 
 
     <!-- =========================================
-         3. STYLESHEET
+         2. STYLESHEET
     ========================================== -->
 
     <link rel="stylesheet" href="./src/css/main.css">
 
 
     <!-- =========================================
-         4. APPLICATION ENTRY POINT
+         3. APPLICATION ENTRY POINT
     ========================================== -->
 
     <script type="module" src="./src/js/main.js"></script>
@@ -59,7 +58,7 @@
 <body>
 
     <!-- =========================================
-         5. ACCESSIBILITY
+         4. ACCESSIBILITY
     ========================================== -->
 
     <!-- Skip Navigation -->
@@ -69,7 +68,7 @@
 
 
     <!-- =========================================
-         6. WEBSITE HEADER
+         5. WEBSITE HEADER
     ========================================== -->
 
     <header class="site-header">
@@ -78,9 +77,7 @@
 
             <!-- Brand Logo -->
             <a href="#home" class="logo" aria-label="Go to homepage">
-
                 Portfolio
-
             </a>
 
 
@@ -89,7 +86,7 @@
 
                 <!-- Theme Toggle -->
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"
-                    title="Switch theme">
+                    aria-pressed="false" title="Switch theme">
 
                     <span class="theme-icon" aria-hidden="true">
                         ☾
@@ -154,23 +151,269 @@
 
 
     <!-- =========================================
-         7. MAIN CONTENT
+         6. MAIN CONTENT
     ========================================== -->
 
     <main id="main-content" tabindex="-1">
 
 
-        <!-- Home Section -->
-        <section id="home" aria-labelledby="home-title">
+        <!-- =========================================
+             6.1 HERO SECTION
+        ========================================== -->
 
-            <h1 id="home-title">
-                Welcome to My Portfolio
-            </h1>
+        <section id="home" class="hero-section" aria-labelledby="home-title">
+
+            <div class="container hero-container">
+
+
+                <!-- Hero Content -->
+                <div class="hero-content">
+
+
+                    <!-- Introduction Label -->
+                    <p class="hero-eyebrow">
+
+                        <span class="hero-status-dot" aria-hidden="true"></span>
+
+                        Aspiring Software Engineer
+
+                    </p>
+
+
+                    <!-- Main Heading -->
+                    <h1 id="home-title" class="hero-title">
+
+                        Hi, I'm
+
+                        <span class="hero-name">
+                            Md. Jubayer Al Jami.
+                        </span>
+
+                        <span class="hero-role">
+                            I Build Digital Experiences.
+                        </span>
+
+                    </h1>
+
+
+                    <!-- Description -->
+                    <p class="hero-description">
+
+                        I'm a Computer Science and Engineering
+                        student passionate about software
+                        development and building modern,
+                        responsive, and meaningful digital
+                        solutions.
+
+                    </p>
+
+
+                    <!-- Professional Specialization -->
+                    <p class="hero-specialization">
+
+                        <span>Full-Stack Developer</span>
+
+                        <span class="hero-separator" aria-hidden="true">
+                            /
+                        </span>
+
+                        <span>Problem Solver</span>
+
+                    </p>
+
+
+                    <!-- Call To Action -->
+                    <div class="hero-actions">
+
+
+                        <!-- Projects Button -->
+                        <a href="#projects" class="hero-button hero-button-primary">
+
+                            Explore My Projects
+
+                            <span aria-hidden="true">
+                                ↗
+                            </span>
+
+                        </a>
+
+
+                        <!-- Contact Button -->
+                        <a href="#contact" class="hero-button hero-button-secondary">
+
+                            Get In Touch
+
+                            <span aria-hidden="true">
+                                →
+                            </span>
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Social Links -->
+                    <div class="hero-social-links">
+
+                        <span class="hero-social-label">
+                            Find me on
+                        </span>
+
+                        <a href="https://github.com/aljamiio" target="_blank" rel="noopener noreferrer"
+                            aria-label="Visit my GitHub profile">
+                            GitHub ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hero Visual -->
+                <div class="hero-visual" aria-hidden="true">
+
+                    <div class="hero-visual-glow"></div>
+
+
+                    <!-- Developer Profile Card -->
+                    <div class="hero-profile-card">
+
+
+                        <!-- Card Header -->
+                        <div class="hero-profile-header">
+
+                            <span class="hero-profile-dot"></span>
+
+                            <span class="hero-profile-dot"></span>
+
+                            <span class="hero-profile-dot"></span>
+
+                            <span class="hero-profile-label">
+                                developer.js
+                            </span>
+
+                        </div>
+
+
+                        <!-- Card Body -->
+                        <div class="hero-profile-body">
+
+
+                            <!-- Profile Initials -->
+                            <div class="hero-avatar">
+                                JA
+                            </div>
+
+
+                            <!-- Code Presentation -->
+                            <p class="hero-code-comment">
+                                // A little about me
+                            </p>
+
+
+                            <p class="hero-code-line">
+
+                                <span class="hero-code-keyword">
+                                    const
+                                </span>
+
+                                developer = {
+
+                            </p>
+
+
+                            <p class="hero-code-property">
+
+                                name:
+
+                                <span>
+                                    "Jubayer Al Jami"
+                                </span>,
+
+                            </p>
+
+
+                            <p class="hero-code-property">
+
+                                role:
+
+                                <span>
+                                    "Full-Stack Developer"
+                                </span>,
+
+                            </p>
+
+
+                            <p class="hero-code-property">
+
+                                passion:
+
+                                <span>
+                                    "Building Solutions"
+                                </span>
+
+                            </p>
+
+
+                            <p class="hero-code-line">
+                                };
+                            </p>
+
+
+                            <!-- Divider -->
+                            <div class="hero-code-divider"></div>
+
+
+                            <!-- Card Footer -->
+                            <div class="hero-code-footer">
+
+                                <span class="hero-code-indicator"></span>
+
+                                <span>
+                                    Always learning. Always building.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Floating Decorative Tags -->
+                    <div class="hero-floating-tag hero-tag-top">
+                        &lt;/Developer&gt;
+                    </div>
+
+                    <div class="hero-floating-tag hero-tag-bottom">
+                        Creativity + Code
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Scroll Indicator -->
+            <a href="#about" class="hero-scroll-indicator" aria-label="Scroll to About Me section">
+
+                <span>
+                    Scroll to explore
+                </span>
+
+                <span aria-hidden="true">
+                    ↓
+                </span>
+
+            </a>
 
         </section>
 
 
-        <!-- About Section -->
+        <!-- =========================================
+             6.2 ABOUT SECTION
+        ========================================== -->
+
         <section id="about" aria-labelledby="about-title">
 
             <h2 id="about-title">
@@ -180,7 +423,10 @@
         </section>
 
 
-        <!-- Skills Section -->
+        <!-- =========================================
+             6.3 SKILLS SECTION
+        ========================================== -->
+
         <section id="skills" aria-labelledby="skills-title">
 
             <h2 id="skills-title">
@@ -190,7 +436,10 @@
         </section>
 
 
-        <!-- Projects Section -->
+        <!-- =========================================
+             6.4 PROJECTS SECTION
+        ========================================== -->
+
         <section id="projects" aria-labelledby="projects-title">
 
             <h2 id="projects-title">
@@ -200,7 +449,10 @@
         </section>
 
 
-        <!-- Education Section -->
+        <!-- =========================================
+             6.5 EDUCATION SECTION
+        ========================================== -->
+
         <section id="education" aria-labelledby="education-title">
 
             <h2 id="education-title">
@@ -210,7 +462,10 @@
         </section>
 
 
-        <!-- Certificates Section -->
+        <!-- =========================================
+             6.6 CERTIFICATES SECTION
+        ========================================== -->
+
         <section id="certificates" aria-labelledby="certificates-title">
 
             <h2 id="certificates-title">
@@ -220,7 +475,10 @@
         </section>
 
 
-        <!-- Contact Section -->
+        <!-- =========================================
+             6.7 CONTACT SECTION
+        ========================================== -->
+
         <section id="contact" aria-labelledby="contact-title">
 
             <h2 id="contact-title">
@@ -229,34 +487,42 @@
 
         </section>
 
+
     </main>
 
 
     <!-- =========================================
-         8. WEBSITE FOOTER
+         7. WEBSITE FOOTER
     ========================================== -->
 
     <footer class="site-footer">
 
         <p>
+
             &copy;
+
             <span id="current-year">2026</span>
-            Your Name. All rights reserved.
+
+            Md. Jubayer Al Jami. All rights reserved.
+
         </p>
 
     </footer>
 
 
     <!-- =========================================
-         9. NOSCRIPT FALLBACK
+         8. NOSCRIPT FALLBACK
     ========================================== -->
 
     <noscript>
+
         <p>
             JavaScript is required for certain interactive
             features of this website.
         </p>
+
     </noscript>
+
 
 </body>
 
