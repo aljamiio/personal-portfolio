@@ -18,19 +18,22 @@ const APP_CONFIG = {
 };
 
 
-/**
- * Theme Management
- */
+/* =========================================
+   1. THEME MANAGEMENT
+   ========================================= */
 
 /**
  * Get the preferred theme.
+ *
  * Priority:
  * 1. Previously saved user preference
  * 2. Operating system preference
  * 3. Light theme as fallback
  */
 function getPreferredTheme() {
+
     try {
+
         const savedTheme = localStorage.getItem(
             APP_CONFIG.themeStorageKey
         );
@@ -38,8 +41,14 @@ function getPreferredTheme() {
         if (savedTheme === "light" || savedTheme === "dark") {
             return savedTheme;
         }
+
     } catch (error) {
-        console.warn("Theme preference could not be accessed.", error);
+
+        console.warn(
+            "Theme preference could not be accessed.",
+            error
+        );
+
     }
 
     const prefersDark = window.matchMedia(
@@ -47,6 +56,7 @@ function getPreferredTheme() {
     ).matches;
 
     return prefersDark ? "dark" : "light";
+
 }
 
 
@@ -54,6 +64,7 @@ function getPreferredTheme() {
  * Apply theme to the document.
  */
 function applyTheme(theme) {
+
     const validTheme = theme === "dark" ? "dark" : "light";
 
     document.documentElement.setAttribute(
@@ -64,6 +75,7 @@ function applyTheme(theme) {
     document.documentElement.style.colorScheme = validTheme;
 
     updateThemeToggleUI(validTheme);
+
 }
 
 
@@ -71,18 +83,27 @@ function applyTheme(theme) {
  * Save user's theme preference.
  */
 function saveThemePreference(theme) {
+
     if (theme !== "light" && theme !== "dark") {
         return;
     }
 
     try {
+
         localStorage.setItem(
             APP_CONFIG.themeStorageKey,
             theme
         );
+
     } catch (error) {
-        console.warn("Theme preference could not be saved.", error);
+
+        console.warn(
+            "Theme preference could not be saved.",
+            error
+        );
+
     }
+
 }
 
 
@@ -90,6 +111,7 @@ function saveThemePreference(theme) {
  * Update theme toggle appearance and accessibility.
  */
 function updateThemeToggleUI(theme) {
+
     const themeToggle = document.getElementById("theme-toggle");
 
     if (!themeToggle) {
@@ -100,19 +122,25 @@ function updateThemeToggleUI(theme) {
 
     const isDark = theme === "dark";
 
-    themeToggle.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light theme" : "Switch to dark theme"
-    );
+    const label = isDark
+        ? "Switch to light theme"
+        : "Switch to dark theme";
+
+    themeToggle.setAttribute("aria-label", label);
+
+    themeToggle.setAttribute("title", label);
 
     themeToggle.setAttribute(
-        "title",
-        isDark ? "Switch to light theme" : "Switch to dark theme"
+        "aria-pressed",
+        String(isDark)
     );
 
     if (themeIcon) {
+
         themeIcon.textContent = isDark ? "☀" : "☾";
+
     }
+
 }
 
 
@@ -120,9 +148,11 @@ function updateThemeToggleUI(theme) {
  * Initialize theme.
  */
 function initializeTheme() {
+
     const preferredTheme = getPreferredTheme();
 
     applyTheme(preferredTheme);
+
 }
 
 
@@ -130,6 +160,7 @@ function initializeTheme() {
  * Initialize theme toggle interaction.
  */
 function initializeThemeToggle() {
+
     const themeToggle = document.getElementById("theme-toggle");
 
     if (!themeToggle) {
@@ -137,27 +168,37 @@ function initializeThemeToggle() {
     }
 
     themeToggle.addEventListener("click", () => {
+
         const currentTheme = document.documentElement.getAttribute(
             "data-theme"
         );
 
-        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        const nextTheme = currentTheme === "dark"
+            ? "light"
+            : "dark";
 
         applyTheme(nextTheme);
+
         saveThemePreference(nextTheme);
+
     });
+
 }
 
 
-/**
- * Navigation Management
- */
+/* =========================================
+   2. NAVIGATION MANAGEMENT
+   ========================================= */
 
 /**
  * Close mobile navigation menu.
+ *
+ * @param {boolean} returnFocus
  */
-function closeMobileMenu() {
+function closeMobileMenu(returnFocus = false) {
+
     const navigation = document.querySelector(".main-navigation");
+
     const menuToggle = document.getElementById("menu-toggle");
 
     if (!navigation || !menuToggle) {
@@ -167,7 +208,18 @@ function closeMobileMenu() {
     navigation.classList.remove("is-menu-open");
 
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+    menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+    );
+
+    if (returnFocus) {
+
+        menuToggle.focus();
+
+    }
+
 }
 
 
@@ -175,8 +227,11 @@ function closeMobileMenu() {
  * Initialize responsive navigation interactions.
  */
 function initializeNavigation() {
+
     const navigation = document.querySelector(".main-navigation");
+
     const menuToggle = document.getElementById("menu-toggle");
+
     const navLinks = document.querySelectorAll(
         ".nav-list a"
     );
@@ -185,8 +240,10 @@ function initializeNavigation() {
         return;
     }
 
+
     // Toggle mobile navigation menu
     menuToggle.addEventListener("click", () => {
+
         const isExpanded = menuToggle.getAttribute(
             "aria-expanded"
         ) === "true";
@@ -209,40 +266,70 @@ function initializeNavigation() {
                 ? "Close navigation menu"
                 : "Open navigation menu"
         );
+
     });
+
 
     // Close menu after selecting a navigation link
     navLinks.forEach((link) => {
-        link.addEventListener("click", closeMobileMenu);
+
+        link.addEventListener("click", () => {
+
+            closeMobileMenu();
+
+        });
+
     });
+
 
     // Close menu using Escape key
     document.addEventListener("keydown", (event) => {
+
         if (event.key === "Escape") {
-            closeMobileMenu();
+
+            const isExpanded = menuToggle.getAttribute(
+                "aria-expanded"
+            ) === "true";
+
+            if (isExpanded) {
+
+                closeMobileMenu(true);
+
+            }
+
         }
+
     });
+
 }
 
 
-/**
- * Footer Management
- */
+/* =========================================
+   3. FOOTER MANAGEMENT
+   ========================================= */
 
 /**
  * Update copyright year automatically.
  */
 function initializeFooter() {
+
     const yearElement = document.getElementById("current-year");
 
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
+    if (!yearElement) {
+        return;
     }
+
+    yearElement.textContent = new Date().getFullYear();
+
 }
 
 
+/* =========================================
+   4. APPLICATION INITIALIZATION
+   ========================================= */
+
 /**
- * Application Initialization
+ * Initialize all application features.
  */
 function initializeApp() {
 
@@ -257,12 +344,14 @@ function initializeApp() {
     console.info(
         `${APP_CONFIG.name} v${APP_CONFIG.version} initialized successfully.`
     );
+
 }
 
 
-/**
- * DOM Ready Handler
- */
+/* =========================================
+   5. DOM READY HANDLER
+   ========================================= */
+
 if (document.readyState === "loading") {
 
     document.addEventListener(
