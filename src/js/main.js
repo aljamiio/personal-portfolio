@@ -7,13 +7,14 @@
 
 "use strict";
 
+
 /**
  * Application Configuration
  */
 const APP_CONFIG = {
-  name: "Personal Portfolio",
-  version: "1.0.0",
-  themeStorageKey: "portfolio-theme",
+    name: "Personal Portfolio",
+    version: "1.0.0",
+    themeStorageKey: "portfolio-theme",
 };
 
 
@@ -29,23 +30,23 @@ const APP_CONFIG = {
  * 3. Light theme as fallback
  */
 function getPreferredTheme() {
-  try {
-    const savedTheme = localStorage.getItem(
-      APP_CONFIG.themeStorageKey
-    );
+    try {
+        const savedTheme = localStorage.getItem(
+            APP_CONFIG.themeStorageKey
+        );
 
-    if (savedTheme === "light" || savedTheme === "dark") {
-      return savedTheme;
+        if (savedTheme === "light" || savedTheme === "dark") {
+            return savedTheme;
+        }
+    } catch (error) {
+        console.warn("Theme preference could not be accessed.", error);
     }
-  } catch (error) {
-    console.warn("Theme preference could not be accessed.", error);
-  }
 
-  const prefersDark = window.matchMedia(
-    "(prefers-color-scheme: dark)"
-  ).matches;
+    const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
 
-  return prefersDark ? "dark" : "light";
+    return prefersDark ? "dark" : "light";
 }
 
 
@@ -53,14 +54,16 @@ function getPreferredTheme() {
  * Apply theme to the document.
  */
 function applyTheme(theme) {
-  const validTheme = theme === "dark" ? "dark" : "light";
+    const validTheme = theme === "dark" ? "dark" : "light";
 
-  document.documentElement.setAttribute(
-    "data-theme",
-    validTheme
-  );
+    document.documentElement.setAttribute(
+        "data-theme",
+        validTheme
+    );
 
-  document.documentElement.style.colorScheme = validTheme;
+    document.documentElement.style.colorScheme = validTheme;
+
+    updateThemeToggleUI(validTheme);
 }
 
 
@@ -68,18 +71,48 @@ function applyTheme(theme) {
  * Save user's theme preference.
  */
 function saveThemePreference(theme) {
-  if (theme !== "light" && theme !== "dark") {
-    return;
-  }
+    if (theme !== "light" && theme !== "dark") {
+        return;
+    }
 
-  try {
-    localStorage.setItem(
-      APP_CONFIG.themeStorageKey,
-      theme
+    try {
+        localStorage.setItem(
+            APP_CONFIG.themeStorageKey,
+            theme
+        );
+    } catch (error) {
+        console.warn("Theme preference could not be saved.", error);
+    }
+}
+
+
+/**
+ * Update theme toggle appearance and accessibility.
+ */
+function updateThemeToggleUI(theme) {
+    const themeToggle = document.getElementById("theme-toggle");
+
+    if (!themeToggle) {
+        return;
+    }
+
+    const themeIcon = themeToggle.querySelector(".theme-icon");
+
+    const isDark = theme === "dark";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light theme" : "Switch to dark theme"
     );
-  } catch (error) {
-    console.warn("Theme preference could not be saved.", error);
-  }
+
+    themeToggle.setAttribute(
+        "title",
+        isDark ? "Switch to light theme" : "Switch to dark theme"
+    );
+
+    if (themeIcon) {
+        themeIcon.textContent = isDark ? "☀" : "☾";
+    }
 }
 
 
@@ -87,9 +120,124 @@ function saveThemePreference(theme) {
  * Initialize theme.
  */
 function initializeTheme() {
-  const preferredTheme = getPreferredTheme();
+    const preferredTheme = getPreferredTheme();
 
-  applyTheme(preferredTheme);
+    applyTheme(preferredTheme);
+}
+
+
+/**
+ * Initialize theme toggle interaction.
+ */
+function initializeThemeToggle() {
+    const themeToggle = document.getElementById("theme-toggle");
+
+    if (!themeToggle) {
+        return;
+    }
+
+    themeToggle.addEventListener("click", () => {
+        const currentTheme = document.documentElement.getAttribute(
+            "data-theme"
+        );
+
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+        applyTheme(nextTheme);
+        saveThemePreference(nextTheme);
+    });
+}
+
+
+/**
+ * Navigation Management
+ */
+
+/**
+ * Close mobile navigation menu.
+ */
+function closeMobileMenu() {
+    const navigation = document.querySelector(".main-navigation");
+    const menuToggle = document.getElementById("menu-toggle");
+
+    if (!navigation || !menuToggle) {
+        return;
+    }
+
+    navigation.classList.remove("is-menu-open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+}
+
+
+/**
+ * Initialize responsive navigation interactions.
+ */
+function initializeNavigation() {
+    const navigation = document.querySelector(".main-navigation");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelectorAll(
+        ".nav-list a"
+    );
+
+    if (!navigation || !menuToggle) {
+        return;
+    }
+
+    // Toggle mobile navigation menu
+    menuToggle.addEventListener("click", () => {
+        const isExpanded = menuToggle.getAttribute(
+            "aria-expanded"
+        ) === "true";
+
+        const shouldOpen = !isExpanded;
+
+        navigation.classList.toggle(
+            "is-menu-open",
+            shouldOpen
+        );
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(shouldOpen)
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            shouldOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+        );
+    });
+
+    // Close menu after selecting a navigation link
+    navLinks.forEach((link) => {
+        link.addEventListener("click", closeMobileMenu);
+    });
+
+    // Close menu using Escape key
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeMobileMenu();
+        }
+    });
+}
+
+
+/**
+ * Footer Management
+ */
+
+/**
+ * Update copyright year automatically.
+ */
+function initializeFooter() {
+    const yearElement = document.getElementById("current-year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 }
 
 
@@ -97,11 +245,18 @@ function initializeTheme() {
  * Application Initialization
  */
 function initializeApp() {
-  initializeTheme();
 
-  console.info(
-    `${APP_CONFIG.name} v${APP_CONFIG.version} initialized successfully.`
-  );
+    initializeTheme();
+
+    initializeThemeToggle();
+
+    initializeNavigation();
+
+    initializeFooter();
+
+    console.info(
+        `${APP_CONFIG.name} v${APP_CONFIG.version} initialized successfully.`
+    );
 }
 
 
@@ -109,11 +264,15 @@ function initializeApp() {
  * DOM Ready Handler
  */
 if (document.readyState === "loading") {
-  document.addEventListener(
-    "DOMContentLoaded",
-    initializeApp,
-    { once: true }
-  );
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeApp,
+        { once: true }
+    );
+
 } else {
-  initializeApp();
+
+    initializeApp();
+
 }
