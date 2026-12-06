@@ -39,11 +39,35 @@
 
         <nav class="main-navigation" aria-label="Main navigation">
 
+            <!-- Brand Logo -->
             <a href="#home" class="logo" aria-label="Go to homepage">
                 Portfolio
             </a>
 
-            <ul class="nav-list">
+            <!-- Navigation Actions -->
+            <div class="navigation-actions">
+
+                <!-- Theme Toggle -->
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"
+                    title="Switch theme">
+                    <span class="theme-icon" aria-hidden="true">☾</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
+                    aria-expanded="false" aria-controls="primary-navigation">
+                    <span class="menu-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+
+            </div>
+
+            <!-- Primary Navigation Links -->
+            <ul class="nav-list" id="primary-navigation">
+
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -51,6 +75,7 @@
                 <li><a href="#education">Education</a></li>
                 <li><a href="#certificates">Certificates</a></li>
                 <li><a href="#contact">Contact</a></li>
+
             </ul>
 
         </nav>
