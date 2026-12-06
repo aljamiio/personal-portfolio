@@ -2,6 +2,10 @@
 <html lang="en">
 
 <head>
+    <!-- =========================================
+         DOCUMENT CONFIGURATION
+    ========================================== -->
+
     <!-- Character Encoding -->
     <meta charset="UTF-8">
 
@@ -10,71 +14,123 @@
 
     <!-- SEO Metadata -->
     <meta name="description"
-        content="Personal portfolio website showcasing professional profile, technical skills, projects, and academic background.">
+        content="Explore my personal portfolio showcasing my professional profile, technical skills, projects, academic background, and achievements.">
 
-    <meta name="author" content="Portfolio Owner">
+    <meta name="author" content="Your Name">
+
+    <meta name="robots" content="index, follow">
 
     <!-- Browser Theme Color -->
     <meta name="theme-color" content="#026372">
 
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website">
+
+    <meta property="og:title" content="Your Name | Personal Portfolio">
+
+    <meta property="og:description"
+        content="Explore my professional portfolio, technical skills, projects, education, and achievements.">
+
     <!-- Page Title -->
-    <title>Personal Portfolio | Portfolio Owner</title>
+    <title>Your Name | Personal Portfolio</title>
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="./src/css/main.css">
 
     <!-- Application Entry Point -->
     <script type="module" src="./src/js/main.js"></script>
+
 </head>
 
 <body>
 
-    <!-- Accessibility: Skip Navigation -->
+    <!-- =========================================
+         ACCESSIBILITY
+    ========================================== -->
+
+    <!-- Skip Navigation -->
     <a href="#main-content" class="skip-link">
         Skip to main content
     </a>
 
-    <!-- Website Header -->
+
+    <!-- =========================================
+         WEBSITE HEADER
+    ========================================== -->
+
     <header class="site-header">
 
         <nav class="main-navigation" aria-label="Main navigation">
 
             <!-- Brand Logo -->
             <a href="#home" class="logo" aria-label="Go to homepage">
+
                 Portfolio
+
             </a>
+
 
             <!-- Navigation Actions -->
             <div class="navigation-actions">
 
                 <!-- Theme Toggle -->
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme"
-                    title="Switch theme">
-                    <span class="theme-icon" aria-hidden="true">☾</span>
+                    aria-pressed="false" title="Switch theme">
+
+                    <span class="theme-icon" aria-hidden="true">
+                        ☾
+                    </span>
+
                 </button>
+
 
                 <!-- Mobile Menu Toggle -->
                 <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
                     aria-expanded="false" aria-controls="primary-navigation">
+
                     <span class="menu-icon" aria-hidden="true">
+
                         <span></span>
                         <span></span>
                         <span></span>
+
                     </span>
+
                 </button>
 
             </div>
 
+
             <!-- Primary Navigation Links -->
             <ul class="nav-list" id="primary-navigation">
 
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#education">Education</a>
+                </li>
+
+                <li>
+                    <a href="#certificates">Certificates</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
 
             </ul>
 
@@ -82,55 +138,110 @@
 
     </header>
 
-    <!-- Main Content -->
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
     <main id="main-content">
 
         <!-- Home Section -->
         <section id="home" aria-labelledby="home-title">
-            <h1 id="home-title">Welcome to My Portfolio</h1>
+
+            <h1 id="home-title">
+                Welcome to My Portfolio
+            </h1>
+
         </section>
+
 
         <!-- About Section -->
         <section id="about" aria-labelledby="about-title">
-            <h2 id="about-title">About Me</h2>
+
+            <h2 id="about-title">
+                About Me
+            </h2>
+
         </section>
+
 
         <!-- Skills Section -->
         <section id="skills" aria-labelledby="skills-title">
-            <h2 id="skills-title">My Skills</h2>
+
+            <h2 id="skills-title">
+                My Skills
+            </h2>
+
         </section>
+
 
         <!-- Projects Section -->
         <section id="projects" aria-labelledby="projects-title">
-            <h2 id="projects-title">My Projects</h2>
+
+            <h2 id="projects-title">
+                My Projects
+            </h2>
+
         </section>
+
 
         <!-- Education Section -->
         <section id="education" aria-labelledby="education-title">
-            <h2 id="education-title">Education</h2>
+
+            <h2 id="education-title">
+                Education
+            </h2>
+
         </section>
+
 
         <!-- Certificates Section -->
         <section id="certificates" aria-labelledby="certificates-title">
-            <h2 id="certificates-title">Certificates</h2>
+
+            <h2 id="certificates-title">
+                Certificates
+            </h2>
+
         </section>
+
 
         <!-- Contact Section -->
         <section id="contact" aria-labelledby="contact-title">
-            <h2 id="contact-title">Contact Me</h2>
+
+            <h2 id="contact-title">
+                Contact Me
+            </h2>
+
         </section>
 
     </main>
 
-    <!-- Website Footer -->
+
+    <!-- =========================================
+         WEBSITE FOOTER
+    ========================================== -->
+
     <footer class="site-footer">
 
         <p>
-            &copy; <span id="current-year">2026</span> Portfolio.
-            All rights reserved.
+            &copy;
+            <span id="current-year">2026</span>
+            Your Name. All rights reserved.
         </p>
 
     </footer>
+
+
+    <!-- =========================================
+         NOSCRIPT FALLBACK
+    ========================================== -->
+
+    <noscript>
+        <p>
+            JavaScript is required for certain interactive
+            features of this website.
+        </p>
+    </noscript>
 
 </body>
 
