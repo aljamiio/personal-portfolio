@@ -1,4 +1,3 @@
-
 # Personal Portfolio Website
 
 A modern, responsive, and professionally designed personal portfolio website showcasing my profile, technical skills, projects, academic background, and professional journey.
@@ -9,16 +8,16 @@ The project focuses on clean design, accessibility, maintainable architecture, a
 
 ## Project Overview
 
-| Property | Details |
-|---|---|
-| Project Name | Personal Portfolio Website |
-| Project Type | Personal Portfolio |
-| Development Status | In Progress |
-| Architecture | Modular Frontend Architecture |
-| Frontend | HTML5, CSS3, Vanilla JavaScript |
-| Responsive Design | Yes |
-| Theme Support | Light and Dark |
-| Version Control | Git & GitHub |
+| Property           | Details                         |
+| ------------------ | ------------------------------- |
+| Project Name       | Personal Portfolio Website      |
+| Project Type       | Personal Portfolio              |
+| Development Status | In Progress                     |
+| Architecture       | Modular Frontend Architecture   |
+| Frontend           | HTML5, CSS3, Vanilla JavaScript |
+| Responsive Design  | Yes                             |
+| Theme Support      | Light and Dark                  |
+| Version Control    | Git & GitHub                    |
 
 ---
 
@@ -36,12 +35,14 @@ The project focuses on clean design, accessibility, maintainable architecture, a
 ## Implemented Features
 
 ### 1. Project Foundation
+
 - Initial project structure
 - Organized source directories
 - Project documentation
 - CSS reset foundation
 
 ### 2. Design System
+
 - Centralized CSS design tokens
 - Brand color palette
 - Typography system
@@ -50,6 +51,7 @@ The project focuses on clean design, accessibility, maintainable architecture, a
 - Reusable utility classes
 
 ### 3. Navigation System
+
 - Responsive navigation bar
 - Mobile navigation menu
 - Accessible menu toggle
@@ -58,12 +60,14 @@ The project focuses on clean design, accessibility, maintainable architecture, a
 - Navigation focus management
 
 ### 4. Theme System
+
 - Light and dark themes
 - Theme toggle functionality
 - Saved theme preference using local storage
 - System color preference detection
 
 ### 5. Hero Section
+
 - Professional introduction section
 - Name and professional role presentation
 - Introductory description
@@ -71,6 +75,25 @@ The project focuses on clean design, accessibility, maintainable architecture, a
 - Social profile link
 - Developer profile card
 - Responsive layout and visual styling
+
+### 6. About Section
+
+- About Me section structure
+- Personal introduction and profile information
+- Professional section layout and styling
+
+### 7. Skills Section
+
+- Technical Skills section structure
+- Four technology categories:
+  - Programming Languages
+  - Frontend Development
+  - Backend Development
+  - Database Management
+- Display of 16 technical skills and technologies
+- Responsive skill category cards
+- Technology badges with hover interactions
+- Responsive layout for different screen sizes
 
 ---
 
@@ -107,21 +130,21 @@ personal-portfolio/
 
 ## Development Roadmap
 
-| Phase | Feature | Status |
-|---|---|---|
-| 01 | Repository & Project Foundation | Completed |
-| 02 | Project Documentation & Architecture | Completed |
-| 03 | CSS Reset & Design Foundation | Completed |
-| 04 | Navigation & Theme System | Implemented |
-| 05 | Hero Section | Implemented |
-| 06 | About Section | Planned |
-| 07 | Skills Section | Planned |
-| 08 | Projects Section | Planned |
-| 09 | Education Section | Planned |
-| 10 | Certificates Section | Planned |
-| 11 | Contact Section | Planned |
-| 12 | Responsive Testing & Optimization | Planned |
-| 13 | Final Deployment | Planned |
+| Phase | Feature                              | Status    |
+| ----- | ------------------------------------ | --------- |
+| 01    | Repository & Project Foundation      | Completed |
+| 02    | Project Documentation & Architecture | Completed |
+| 03    | CSS Reset & Design Foundation        | Completed |
+| 04    | Navigation & Theme System            | Completed |
+| 05    | Hero Section                         | Completed |
+| 06    | About Section                        | Completed |
+| 07    | Skills Section                       | Completed |
+| 08    | Projects Section                     | Planned   |
+| 09    | Education Section                    | Planned   |
+| 10    | Certificates Section                 | Planned   |
+| 11    | Contact Section                      | Planned   |
+| 12    | Responsive Testing & Optimization    | Planned   |
+| 13    | Final Deployment                     | Planned   |
 
 ---
 
