@@ -2070,3 +2070,224 @@ select {
     }
 
 }
+
+
+
+/* =========================================
+   DEVELOPMENT 04 — SKILLS SECTION
+   Portfolio Website
+   ========================================= */
+
+/* 1. Skills Section */
+.skills-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* 2. Skills Section Header */
+.skills-section-header {
+    max-width: 750px;
+    margin-bottom: 3rem;
+}
+
+.skills-eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--color-primary, #026372);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+}
+
+.skills-title {
+    margin-bottom: 1rem;
+    color: var(--color-text, #e8eff2);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.skills-title span {
+    color: var(--color-primary, #026372);
+}
+
+.skills-subtitle {
+    max-width: 700px;
+    color: var(--color-text-muted, #aab8c2);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* 3. Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+/* 4. Skill Category Card */
+.skill-category-card {
+    position: relative;
+    padding: 2rem;
+    border: 1px solid var(--color-border, #263943);
+    border-radius: 1rem;
+    background: var(--color-surface, #111c24);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.skill-category-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-primary, #026372);
+    box-shadow: 0 15px 35px rgba(2, 99, 114, 0.15);
+}
+
+/* 5. Category Number */
+.skill-category-number {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    color: var(--color-primary, #02a6b8);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* 6. Category Heading */
+.skill-category-card h3 {
+    margin-bottom: 0.75rem;
+    color: var(--color-text, #e8eff2);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* 7. Category Description */
+.skill-category-card p {
+    margin-bottom: 1.5rem;
+    color: var(--color-text-muted, #aab8c2);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* 8. Technology List */
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+/* 9. Technology Items */
+.skill-list li {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.6rem 1rem;
+
+    border: 1px solid var(--color-border, #263943);
+    border-radius: 0.5rem;
+
+    background: var(--color-background, #0b141b);
+    color: var(--color-text, #e8eff2);
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* 10. Technology Hover */
+.skill-list li:hover {
+    color: #ffffff;
+    background: var(--color-primary, #026372);
+    border-color: var(--color-primary, #026372);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* 11. Tablet */
+@media (max-width: 768px) {
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .skills-section-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .skill-category-card {
+        padding: 1.5rem;
+    }
+
+}
+
+/* 12. Mobile */
+@media (max-width: 576px) {
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .skills-section-header {
+        margin-bottom: 2rem;
+    }
+
+    .skills-title {
+        font-size: 2.3rem;
+    }
+
+    .skills-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .skill-category-card {
+        padding: 1.5rem;
+    }
+
+    .skill-category-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .skill-list {
+        gap: 0.6rem;
+    }
+
+    .skill-list li {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+}
+
+/* 13. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .skill-category-card,
+    .skill-list li {
+        transition: none;
+    }
+
+    .skill-category-card:hover,
+    .skill-list li:hover {
+        transform: none;
+    }
+
+}
+
