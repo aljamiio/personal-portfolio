@@ -1,0 +1,53 @@
+
+{
+  "categories": [
+    {
+      "id": "programming-languages",
+      "number": "01",
+      "title": "Programming Languages",
+      "description": "Languages used for programming and problem-solving.",
+      "skills": [
+        "C",
+        "C++",
+        "Java",
+        "Python",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "PHP"
+      ]
+    },
+    {
+      "id": "frontend-development",
+      "number": "02",
+      "title": "Frontend Development",
+      "description": "Technologies used to build modern user interfaces.",
+      "skills": [
+        "HTML",
+        "CSS",
+        "React",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "id": "backend-development",
+      "number": "03",
+      "title": "Backend Development",
+      "description": "Technologies used for server-side development.",
+      "skills": [
+        "Node.js",
+        "Express.js"
+      ]
+    },
+    {
+      "id": "database-management",
+      "number": "04",
+      "title": "Database Management",
+      "description": "Technologies used for data storage and management.",
+      "skills": [
+        "MongoDB",
+        "MySQL"
+      ]
+    }
+  ]
+}
