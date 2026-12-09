@@ -1,62 +1,109 @@
 
 /* =========================================
-   SKILLS DATA
+   SKILLS SECTION
    Project: Personal Portfolio Website
-   Purpose: Technical Skills Information
+   Purpose: Fetch and Render Skills Data
    ========================================= */
 
-export const skillsData = [
+const SKILLS_DATA_URL = "./src/data/skill.json";
 
-    {
-        id: "programming-languages",
-        title: "Programming Languages",
-        description: "Languages used for programming and problem-solving.",
+/**
+ * Fetch skills data from JSON file.
+ */
+async function fetchSkillsData() {
+    try {
+        const response = await fetch(SKILLS_DATA_URL);
 
-        skills: [
-            "C",
-            "C++",
-            "Java",
-            "Python",
-            "JavaScript",
-            "TypeScript",
-            "SQL",
-            "PHP"
-        ]
-    },
+        if (!response.ok) {
+            throw new Error(
+                `Failed to fetch skills data: ${response.status}`
+            );
+        }
 
-    {
-        id: "frontend",
-        title: "Frontend Development",
-        description: "Technologies used to build user interfaces.",
+        const data = await response.json();
 
-        skills: [
-            "HTML",
-            "CSS",
-            "React",
-            "Tailwind CSS"
-        ]
-    },
+        if (!data.categories || !Array.isArray(data.categories)) {
+            throw new Error("Invalid skills data structure.");
+        }
 
-    {
-        id: "backend",
-        title: "Backend Development",
-        description: "Technologies used for server-side development.",
+        return data.categories;
 
-        skills: [
-            "Node.js",
-            "Express.js"
-        ]
-    },
+    } catch (error) {
+        console.error("Skills Data Error:", error);
+        return null;
+    }
+}
 
-    {
-        id: "database",
-        title: "Database Management",
-        description: "Technologies used for data storage and management.",
+/**
+ * Create an individual skill category card.
+ */
+function createSkillCard(category) {
+    const card = document.createElement("article");
 
-        skills: [
-            "MongoDB",
-            "MySQL"
-        ]
+    card.className = "skill-category-card";
+    card.id = category.id;
+
+    const number = document.createElement("span");
+    number.className = "skill-category-number";
+    number.textContent = category.number;
+
+    const title = document.createElement("h3");
+    title.textContent = category.title;
+
+    const description = document.createElement("p");
+    description.textContent = category.description;
+
+    const skillList = document.createElement("ul");
+    skillList.className = "skill-list";
+
+    category.skills.forEach((skill) => {
+        const listItem = document.createElement("li");
+
+        listItem.textContent = skill;
+
+        skillList.appendChild(listItem);
+    });
+
+    card.append(
+        number,
+        title,
+        description,
+        skillList
+    );
+
+    return card;
+}
+
+/**
+ * Render all skill categories.
+ */
+async function renderSkills() {
+    const skillsContainer = document.getElementById(
+        "skills-container"
+    );
+
+    if (!skillsContainer) {
+        console.error("Skills container not found.");
+        return;
     }
 
-];
+    const categories = await fetchSkillsData();
+
+    if (!categories) {
+        skillsContainer.textContent =
+            "Unable to load skills information.";
+
+        return;
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    categories.forEach((category) => {
+        fragment.appendChild(createSkillCard(category));
+    });
+
+    skillsContainer.replaceChildren(fragment);
+}
+
+// Initialize Skills Section
+renderSkills();
