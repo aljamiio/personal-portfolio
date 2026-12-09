@@ -9,6 +9,8 @@ const SKILLS_DATA_URL = "./src/data/skill.json";
 
 /**
  * Fetch skills data from JSON file.
+ *
+ * @returns {Promise<Array|null>}
  */
 async function fetchSkillsData() {
     try {
@@ -22,7 +24,10 @@ async function fetchSkillsData() {
 
         const data = await response.json();
 
-        if (!data.categories || !Array.isArray(data.categories)) {
+        if (
+            !data ||
+            !Array.isArray(data.categories)
+        ) {
             throw new Error("Invalid skills data structure.");
         }
 
@@ -36,6 +41,9 @@ async function fetchSkillsData() {
 
 /**
  * Create an individual skill category card.
+ *
+ * @param {Object} category
+ * @returns {HTMLElement}
  */
 function createSkillCard(category) {
     const card = document.createElement("article");
@@ -76,6 +84,8 @@ function createSkillCard(category) {
 
 /**
  * Render all skill categories.
+ *
+ * @returns {Promise<void>}
  */
 async function renderSkills() {
     const skillsContainer = document.getElementById(
@@ -105,5 +115,11 @@ async function renderSkills() {
     skillsContainer.replaceChildren(fragment);
 }
 
-// Initialize Skills Section
-renderSkills();
+/**
+ * Initialize Skills Section.
+ *
+ * @returns {Promise<void>}
+ */
+export async function initializeSkills() {
+    await renderSkills();
+}

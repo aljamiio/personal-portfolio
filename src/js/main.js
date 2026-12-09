@@ -9,6 +9,12 @@
 
 
 /**
+ * Import Application Modules
+ */
+import { initializeSkills } from "./skills.js";
+
+
+/**
  * Application Configuration
  */
 const APP_CONFIG = {
@@ -331,15 +337,25 @@ function initializeFooter() {
 /**
  * Initialize all application features.
  */
-function initializeApp() {
+async function initializeApp() {
 
+    // Initialize Theme
     initializeTheme();
 
     initializeThemeToggle();
 
+
+    // Initialize Navigation
     initializeNavigation();
 
+
+    // Initialize Footer
     initializeFooter();
+
+
+    // Initialize Skills Section
+    await initializeSkills();
+
 
     console.info(
         `${APP_CONFIG.name} v${APP_CONFIG.version} initialized successfully.`
