@@ -1,0 +1,156 @@
+
+/* =========================================
+   ABOUT SECTION
+   Project: Personal Portfolio Website
+   Purpose: About Section Layout & Styling
+========================================= */
+
+/* About Section */
+.about {
+    padding: 100px 0;
+    background-color: var(--color-background);
+}
+
+/* About Container */
+.about__container {
+    width: min(100% - 48px, 1140px);
+    margin-inline: auto;
+}
+
+/* Section Header */
+.about__header {
+    margin-bottom: 48px;
+}
+
+.about__eyebrow {
+    margin-bottom: 12px;
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.about__title {
+    color: var(--color-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* About Content */
+.about__content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+/* About Text */
+.about__subtitle {
+    margin-bottom: 20px;
+    color: var(--color-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.about__description {
+    margin-bottom: 18px;
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Personal Information */
+.about__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.about__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.about__detail:last-child {
+    border-bottom: none;
+}
+
+.about__detail-label {
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.about__detail-value {
+    color: var(--color-heading);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet Responsive */
+@media (max-width: 992px) {
+    .about {
+        padding: 80px 0;
+    }
+
+    .about__content {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .about {
+        padding: 64px 0;
+    }
+
+    .about__header {
+        margin-bottom: 32px;
+    }
+
+    .about__content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .about__subtitle {
+        font-size: 1.3rem;
+    }
+
+    .about__details {
+        padding-inline: 20px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .about {
+        padding: 52px 0;
+    }
+
+    .about__container {
+        width: min(100% - 32px, 1140px);
+    }
+
+    .about__description {
+        font-size: 0.95rem;
+    }
+
+    .about__detail-value {
+        font-size: 0.9rem;
+    }
+}
