@@ -1,0 +1,32 @@
+
+/* =========================================
+   MAIN CSS ENTRY POINT
+   Project: Personal Portfolio Website
+   Purpose: Central CSS Import Manager
+   ========================================= */
+
+/* Layout */
+@import "./layout/container.css";
+@import "./layout/header.css";
+
+/* Base */
+/* Base CSS imports will be added later */
+
+/* Components */
+/* Component CSS imports will be added later */
+
+/* Sections */
+/* Section CSS imports will be added later */
+
+/* Responsive */
+/* Responsive CSS imports will be added later */
+
+/* Animations */
+/* Animation CSS imports will be added later */
+body {
+    background-color: #026372;
+}
+
+h1 {
+    color: white;
+}
