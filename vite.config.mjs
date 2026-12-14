@@ -6,6 +6,12 @@ export default defineConfig({
   plugins: [
     createHtmlPlugin({
       minify: true,
+
+      inject: {
+        ejsOptions: {
+          root: process.cwd(),
+        },
+      },
     }),
   ],
 
