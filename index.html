@@ -18,22 +18,29 @@
 
 <body>
 
+    <!-- Skip Navigation -->
     <a href="#main-content" class="skip-link">
         Skip to content
     </a>
 
     <div id="app">
 
-        <!-- Header partial will be integrated here -->
+        <!-- Header -->
+        <%- include('/src/html/layout/header.html') %>
 
-        <main id="main-content">
+            <!-- Main Content -->
+            <main id="main-content">
 
-            <!-- Hero Section -->
-            <%- include('/src/html/sections/hero.html') %>
+                <!-- Hero Section -->
+                <%- include('/src/html/sections/hero.html') %>
 
-        </main>
+                    <!-- Other Website Sections -->
+                    <!-- About, Skills, Projects, Education, Certificates, Contact -->
 
-        <!-- Footer partial will be integrated here -->
+            </main>
+
+            <!-- Footer -->
+            <!-- Footer partial will be integrated here -->
 
     </div>
 
