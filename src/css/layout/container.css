@@ -1,0 +1,65 @@
+
+/* =========================================
+   CONTAINER SYSTEM
+   Project: Personal Portfolio Website
+   Purpose: Global Layout Foundation
+   ========================================= */
+
+/* Main Container
+   ----------------------------------------- */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+
+/* Wide Container
+   ----------------------------------------- */
+
+.container-wide {
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+
+/* Narrow Container
+   ----------------------------------------- */
+
+.container-narrow {
+    width: 100%;
+    max-width: 800px;
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+
+/* Full Width Container
+   ----------------------------------------- */
+
+.container-fluid {
+    width: 100%;
+    padding-inline: 24px;
+}
+
+/* Responsive Adjustments
+   ----------------------------------------- */
+
+@media (max-width: 768px) {
+    .container,
+    .container-wide,
+    .container-narrow,
+    .container-fluid {
+        padding-inline: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container,
+    .container-wide,
+    .container-narrow,
+    .container-fluid {
+        padding-inline: 16px;
+    }
+}
