@@ -5,28 +5,50 @@
    Purpose: Central CSS Import Manager
    ========================================= */
 
-/* Layout */
+
+/* =========================================
+   BASE
+   ========================================= */
+
+@import "./base/reset.css";
+@import "./base/variables.css";
+@import "./base/typography.css";
+
+
+/* =========================================
+   LAYOUT
+   ========================================= */
+
 @import "./layout/container.css";
 @import "./layout/header.css";
 
-/* Base */
-/* Base CSS imports will be added later */
 
-/* Components */
-/* Component CSS imports will be added later */
+/* =========================================
+   SECTIONS
+   ========================================= */
 
-/* Sections */
-/* Section CSS imports will be added later */
+@import "./sections/about.css";
 
-/* Responsive */
-/* Responsive CSS imports will be added later */
 
-/* Animations */
-/* Animation CSS imports will be added later */
-body {
-    background-color: #026372;
-}
+/* =========================================
+   COMPONENTS
+   Future CSS imports will be added here.
+   ========================================= */
 
-h1 {
-    color: white;
-}
+
+/* =========================================
+   UTILITIES
+   Future CSS imports will be added here.
+   ========================================= */
+
+
+/* =========================================
+   RESPONSIVE
+   Future CSS imports will be added here.
+   ========================================= */
+
+
+/* =========================================
+   ANIMATIONS
+   Future CSS imports will be added here.
+   ========================================= */
