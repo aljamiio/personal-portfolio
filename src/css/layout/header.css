@@ -1,0 +1,142 @@
+
+/* =========================================
+   SITE HEADER
+   Project: Personal Portfolio Website
+   Purpose: Header Layout & Structure
+   ========================================= */
+
+/* Header Wrapper
+   ----------------------------------------- */
+
+.site-header {
+    width: 100%;
+    position: relative;
+    z-index: 100;
+}
+
+/* Header Container
+   ----------------------------------------- */
+
+.header-container {
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 32px;
+}
+
+/* Site Logo
+   ----------------------------------------- */
+
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+/* Primary Navigation
+   ----------------------------------------- */
+
+.primary-navigation {
+    display: flex;
+    align-items: center;
+
+    margin-inline: auto;
+}
+
+/* Navigation List
+   ----------------------------------------- */
+
+.nav-list {
+    display: flex;
+    align-items: center;
+
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation Items
+   ----------------------------------------- */
+
+.nav-item {
+    display: flex;
+    align-items: center;
+}
+
+/* Navigation Links
+   ----------------------------------------- */
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Header Contact Link
+   ----------------------------------------- */
+
+.header-contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Responsive Layout
+   ----------------------------------------- */
+
+@media (max-width: 900px) {
+
+    .header-container {
+        gap: 20px;
+    }
+
+    .nav-list {
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .header-container {
+        min-height: 72px;
+        flex-wrap: wrap;
+    }
+
+    .primary-navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px 24px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .header-container {
+        gap: 12px;
+    }
+
+    .nav-list {
+        gap: 12px 18px;
+    }
+
+}
