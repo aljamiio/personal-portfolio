@@ -3,23 +3,24 @@
    TYPOGRAPHY
    Project: Personal Portfolio Website
    Purpose: Global Text Styling
-========================================= */
+   ========================================= */
 
-/* ==============================
-   Base Typography
-============================== */
+/* Base Typography */
 
 body {
-    font-family: var(--font-primary);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-base);
-    color: var(--color-text);
+    font-family: var(--font-primary, sans-serif);
+    font-size: var(--font-size-base, 1rem);
+    font-weight: var(--font-weight-regular, 400);
+    line-height: var(--line-height-base, 1.7);
+    color: var(--color-text, #536471);
+    background-color: var(--color-background, #ffffff);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
-/* ==============================
-   Headings
-============================== */
+/* Headings */
 
 h1,
 h2,
@@ -57,19 +58,16 @@ h6 {
     font-size: var(--font-size-base);
 }
 
-/* ==============================
-   Paragraphs
-============================== */
+/* Paragraphs */
 
 p {
     margin-bottom: var(--spacing-md);
     font-size: var(--font-size-base);
     line-height: var(--line-height-base);
+    overflow-wrap: break-word;
 }
 
-/* ==============================
-   Text Elements
-============================== */
+/* Text Elements */
 
 strong,
 b {
@@ -85,18 +83,13 @@ i {
     font-style: italic;
 }
 
-/* ==============================
-   Links
-============================== */
+/* Links */
 
 a {
-    color: inherit;
     transition: color var(--transition-fast);
 }
 
-/* ==============================
-   Text Utilities
-============================== */
+/* Text Utilities */
 
 .text-primary {
     color: var(--color-primary);
@@ -120,14 +113,4 @@ a {
 
 .text-right {
     text-align: right;
-}
-
-/* ==============================
-   Responsive Typography
-============================== */
-
-@media (max-width: 768px) {
-    p {
-        font-size: var(--font-size-sm);
-    }
 }
