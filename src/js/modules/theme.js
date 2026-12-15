@@ -12,11 +12,13 @@ const THEMES = {
     DARK: "dark"
 };
 
+const SYSTEM_THEME_QUERY = "(prefers-color-scheme: dark)";
+
 /**
  * Get the user's preferred system theme.
  */
 function getSystemTheme() {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
+    return window.matchMedia(SYSTEM_THEME_QUERY).matches
         ? THEMES.DARK
         : THEMES.LIGHT;
 }
@@ -60,7 +62,8 @@ function updateThemeButton(theme) {
 
     const isDark = theme === THEMES.DARK;
 
-    themeToggle.setAttribute("aria-label",
+    themeToggle.setAttribute(
+        "aria-label",
         isDark ? "Switch to light mode" : "Switch to dark mode"
     );
 
@@ -101,6 +104,22 @@ function toggleTheme() {
 }
 
 /**
+ * Handle system theme changes.
+ */
+function handleSystemThemeChange(event) {
+    const savedTheme = getSavedTheme();
+
+    // Respect manually selected themes.
+    if (savedTheme) return;
+
+    const systemTheme = event.matches
+        ? THEMES.DARK
+        : THEMES.LIGHT;
+
+    applyTheme(systemTheme);
+}
+
+/**
  * Initialize theme manager.
  */
 export function initializeTheme() {
@@ -113,4 +132,7 @@ export function initializeTheme() {
     if (themeToggle) {
         themeToggle.addEventListener("click", toggleTheme);
     }
+
+    window.matchMedia(SYSTEM_THEME_QUERY)
+        .addEventListener("change", handleSystemThemeChange);
 }
