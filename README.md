@@ -2,22 +2,27 @@
 
 A modern, responsive, and maintainable personal portfolio website built with HTML5, CSS3, Vanilla JavaScript, and Vite.
 
-The project follows a modular architecture where HTML, CSS, JavaScript, and data are organized into separate files and directories.
+The project follows a modular architecture with separate HTML partials, CSS modules, JavaScript ES modules, and structured JSON data.
+
+---
 
 ## Project Overview
 
 The purpose of this project is to build a professional personal portfolio website that presents academic background, technical skills, projects, certificates, and contact information.
 
-The website will focus on:
+### Main Goals
 
-- Clean and professional design
-- Modular and maintainable code
-- Responsive layouts for all screen sizes
-- Light and dark themes
+- Professional and modern design
+- Clean and maintainable code
+- Modular HTML, CSS, and JavaScript
+- Fully responsive across all screen sizes
+- Light and dark theme support
 - Reusable HTML components
-- Separated CSS and JavaScript modules
-- Easy future updates and maintenance
+- Smooth and purposeful animations
 - Optimized production builds
+- Easy future maintenance
+
+---
 
 ## Owner Information
 
@@ -30,6 +35,8 @@ The website will focus on:
 | Location   | Dhaka, Bangladesh                       |
 | GitHub     | [aljamiio](https://github.com/aljamiio) |
 
+---
+
 ## Technology Stack
 
 | Technology            | Purpose                           |
@@ -40,170 +47,119 @@ The website will focus on:
 | JavaScript ES Modules | Modular application logic         |
 | JSON                  | Structured website content        |
 | Vite                  | Development server and build tool |
-| vite-plugin-html      | HTML partial processing           |
+| vite-plugin-html      | HTML partial integration          |
 | Git                   | Version control                   |
 | GitHub                | Repository hosting                |
-| Cloudflare Pages      | Planned deployment platform       |
+| Cloudflare Pages      | Planned deployment                |
 
-## Project Architecture
+---
 
-The project follows a modular, feature-oriented architecture.
+## Current Project Status
 
-```text
-personal-portfolio/
-│
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
-├── .gitignore
-│
-├── README.md
-├── ARCHITECTURE.md
-│
-├── docs/
-│   ├── DEVELOPMENT-ROADMAP.md
-│   ├── DEVELOPMENT.md
-│   ├── DEPLOYMENT.md
-│   └── CHANGELOG.md
-│
-└── src/
-    │
-    ├── html/
-    │   ├── layout/
-    │   │   ├── header.html
-    │   │   └── footer.html
-    │   │
-    │   ├── sections/
-    │   │   ├── hero.html
-    │   │   ├── about.html
-    │   │   ├── skills.html
-    │   │   ├── projects.html
-    │   │   ├── education.html
-    │   │   ├── certificates.html
-    │   │   └── contact.html
-    │   │
-    │   └── components/
-    │       └── social-links.html
-    │
-    ├── css/
-    │   ├── main.css
-    │   │
-    │   ├── base/
-    │   │   ├── reset.css
-    │   │   ├── variables.css
-    │   │   └── typography.css
-    │   │
-    │   ├── layout/
-    │   │   ├── container.css
-    │   │   ├── header.css
-    │   │   └── footer.css
-    │   │
-    │   ├── components/
-    │   │   ├── buttons.css
-    │   │   ├── cards.css
-    │   │   └── theme-toggle.css
-    │   │
-    │   ├── sections/
-    │   │   ├── hero.css
-    │   │   ├── about.css
-    │   │   ├── skills.css
-    │   │   ├── projects.css
-    │   │   ├── education.css
-    │   │   ├── certificates.css
-    │   │   └── contact.css
-    │   │
-    │   ├── utilities/
-    │   │   └── helpers.css
-    │   │
-    │   ├── responsive/
-    │   │   └── breakpoints.css
-    │   │
-    │   └── animations/
-    │       └── motion.css
-    │
-    ├── js/
-    │   ├── main.js
-    │   │
-    │   ├── core/
-    │   │   └── app.js
-    │   │
-    │   ├── modules/
-    │   │   ├── theme/
-    │   │   │   ├── theme.js
-    │   │   │   ├── theme-storage.js
-    │   │   │   └── theme-toggle.js
-    │   │   │
-    │   │   ├── navigation/
-    │   │   │   ├── navigation.js
-    │   │   │   └── mobile-menu.js
-    │   │   │
-    │   │   ├── skills/
-    │   │   │   ├── skills.js
-    │   │   │   ├── skills-data.js
-    │   │   │   ├── skills-renderer.js
-    │   │   │   └── skill-card.js
-    │   │   │
-    │   │   ├── projects/
-    │   │   │   ├── projects.js
-    │   │   │   ├── projects-data.js
-    │   │   │   └── projects-renderer.js
-    │   │   │
-    │   │   ├── certificates/
-    │   │   ├── contact/
-    │   │   └── animations/
-    │   │
-    │   └── utils/
-    │       ├── fetch-json.js
-    │       └── dom.js
-    │
-    ├── data/
-    │   ├── profile.json
-    │   ├── skills.json
-    │   ├── projects.json
-    │   ├── education.json
-    │   ├── experience.json
-    │   ├── certificates.json
-    │   └── social-links.json
-    │
-    └── assets/
-        ├── images/
-        │   ├── profile/
-        │   ├── projects/
-        │   └── backgrounds/
-        │
-        ├── icons/
-        ├── fonts/
-        └── documents/
-```
+**Status: Active Development**
 
-**Note:** The structure represents the planned architecture. Files and modules will be implemented progressively as their development milestones begin.
+The project foundation, CSS foundation, JavaScript initialization, theme functionality, and header navigation have been implemented.
 
-## Website Sections
+Development is being completed incrementally. Each milestone is implemented, tested, and committed separately.
 
-| Section      | Description                                   |
-| ------------ | --------------------------------------------- |
-| Header       | Navigation and theme toggle                   |
-| Hero         | Introduction and primary actions              |
-| About        | Personal and academic introduction            |
-| Skills       | Technical skills and technologies             |
-| Projects     | Portfolio projects                            |
-| Education    | Academic background                           |
-| Certificates | Professional certificates                     |
-| Contact      | Contact information and communication options |
-| Footer       | Copyright and social links                    |
+### Completed Development
+
+- [x] Repository and project foundation
+- [x] Vite configuration and HTML partial integration
+- [x] Modular CSS foundation
+- [x] JavaScript application initialization
+- [x] Responsive header styling
+- [x] Theme toggle styling
+- [x] System theme detection
+- [x] Header HTML partial
+- [x] Navigation functionality
+- [x] Mobile menu functionality
+
+### Current Development Position
+
+**Last completed feature:** Mobile menu functionality
+
+**Last known commit:**
+`487adf1 feat(navigation): add mobile menu functionality`
+
+**Git status:** Working tree clean  
+**Branch:** main  
+**Remote:** origin/main
+
+### Next Development Milestone
+
+Hero Section development is intentionally postponed.
+
+Do not start the Hero Section until the owner explicitly asks to continue with it.
+
+Before starting another feature, inspect the current repository structure and existing files.
+
+---
+
+## Development Roadmap
+
+### Phase 01 — Project Foundation
+
+- [x] Repository setup
+- [x] Project documentation
+- [x] Vite configuration
+- [x] HTML partial integration
+
+### Phase 02 — CSS Foundation
+
+- [x] CSS entry point
+- [x] CSS variables
+- [x] CSS reset
+- [x] Responsive container foundation
+- [x] Header styling
+- [x] Theme toggle styling
+
+### Phase 03 — JavaScript Foundation
+
+- [x] JavaScript entry point
+- [x] Application initialization
+- [x] Theme functionality
+- [x] System theme detection
+- [x] Navigation functionality
+- [x] Mobile menu functionality
+
+### Phase 04 — Website Sections
+
+- [ ] Hero Section
+- [ ] About Section
+- [ ] Skills Section
+- [ ] Projects Section
+- [ ] Education Section
+- [ ] Certificates Section
+- [ ] Contact Section
+- [ ] Footer
+
+### Phase 05 — Final Improvements
+
+- [ ] Responsive refinement
+- [ ] Accessibility improvements
+- [ ] Animation implementation
+- [ ] Browser testing
+- [ ] Performance optimization
+- [ ] Production build verification
+- [ ] Cloudflare Pages deployment
+
+Note: Completed items represent implemented development milestones. Additional testing and refinement may still be required.
+
+---
 
 ## Design Guidelines
 
-The website will follow a professional and minimal design direction.
-
-- Primary color: Teal (`#026372`)
+- Primary color: `#026372`
+- Primary hover: `#034D59`
+- Secondary color: `#0E8492`
+- Accent color: `#18B6A4`
 - Supporting colors: Navy, black, blue, and teal
-- Light mode and dark mode
-- Smooth and purposeful animations
-- Consistent typography and spacing
-- Accessible contrast and keyboard navigation
-- Responsive layouts
+- Light and dark themes
+- Professional typography
+- Consistent spacing
+- Accessible contrast
+- Smooth transitions
 
 ### Responsive Requirements
 
@@ -215,129 +171,137 @@ The website must support:
 - Laptops
 - Desktop monitors
 
-Responsive behavior must be considered during implementation, not added only at the end.
+Responsive behavior must be considered during every development milestone.
+
+---
 
 ## Installation and Development
 
 ### Prerequisites
 
-- Node.js (LTS recommended)
+- Node.js
 - npm
 - Git
-- Visual Studio Code (recommended)
+- Visual Studio Code
 
-### Setup
-
-Clone the repository:
+### Clone Repository
 
 ```bash
 git clone https://github.com/aljamiio/personal-portfolio.git
 ```
 
-Enter the project directory:
+### Enter Project Directory
 
 ```bash
 cd personal-portfolio
 ```
 
-Install dependencies:
+### Install Dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server:
+### Start Development Server
 
 ```bash
 npm run dev
 ```
 
-Create a production build:
+### Production Build
 
 ```bash
 npm run build
 ```
 
-Preview the production build:
+### Preview Production Build
 
 ```bash
 npm run preview
 ```
 
-## Development Roadmap
+---
 
-Development will be completed in small, independently testable milestones.
+## Development Workflow
 
-- [ ] Phase 01 — Repository and project foundation
-- [ ] Phase 02 — Vite configuration and HTML partial integration
-- [ ] Phase 03 — Modular CSS foundation
-- [ ] Phase 04 — JavaScript application foundation
-- [ ] Phase 05 — Header and navigation
-- [ ] Phase 06 — Hero section
-- [ ] Phase 07 — About section
-- [ ] Phase 08 — Skills section and JSON integration
-- [ ] Phase 09 — Projects section
-- [ ] Phase 10 — Education section
-- [ ] Phase 11 — Certificates section
-- [ ] Phase 12 — Contact section
-- [ ] Phase 13 — Footer and social links
-- [ ] Phase 14 — Theme functionality
-- [ ] Phase 15 — Animations and responsive refinements
-- [ ] Phase 16 — Accessibility and final testing
-- [ ] Phase 17 — Production build and deployment
+Every feature must follow this workflow:
 
-## Development Rules
+1. Inspect the current project structure.
+2. Identify the next development milestone.
+3. Check existing files before creating new files.
+4. Explain which files need to be created or modified.
+5. Implement one small feature at a time.
+6. Provide complete code for modified files.
+7. Run the development server when necessary.
+8. Test the feature in the browser.
+9. Run `npm run build`.
+10. Fix any errors before continuing.
+11. Update README.md and ARCHITECTURE.md.
+12. Commit and push the completed milestone.
 
-1. Keep HTML, CSS, JavaScript, and JSON in separate files.
-2. Do not place all website markup inside `index.html`.
-3. Each HTML section must have its own partial file.
-4. Each major section must have its own CSS file.
-5. JavaScript functionality must be divided into focused modules.
-6. Avoid duplicate code and unnecessary complexity.
-7. Do not create unnecessary files without a defined responsibility.
-8. Test each milestone before moving to the next one.
-9. Use small and meaningful Git commits.
-10. Update project documentation after completing milestones.
-11. Preserve responsive behavior and accessibility.
-12. Never mark unfinished functionality as completed.
+### Git Commands
 
-## Version Control
-
-Use descriptive commit messages.
-
-Examples:
-
-```text
-chore: initialize project structure
-build: configure vite and html partials
-style: add css foundation
-feat: implement header navigation
-feat: implement hero section
-fix: resolve theme toggle issue
-docs: update development progress
+```bash
+git status
+git add .
+git commit -m "type(scope): description"
+git push origin main
 ```
 
-## Deployment
-
-The planned hosting platform is **Cloudflare Pages**.
-
-Production deployment will be configured after the website has passed build and integration testing.
-
-## Documentation
-
-- `README.md` — Project overview and progress.
-- `ARCHITECTURE.md` — System architecture and coding conventions.
-- `docs/DEVELOPMENT-ROADMAP.md` — Development milestones.
-- `docs/DEVELOPMENT.md` — Development workflow and implementation notes.
-- `docs/DEPLOYMENT.md` — Deployment instructions.
-- `docs/CHANGELOG.md` — Project change history.
-
-## License
-
-This project is maintained as a personal portfolio website. Licensing details will be defined separately if public reuse is intended.
+Use small, descriptive commits. Avoid combining unrelated changes.
 
 ---
 
-**Project Status:** Planning and Foundation
+## Important Development Rules
 
-**Maintainer:** Md. Jubayer Al Jami
+1. Keep HTML, CSS, JavaScript, and JSON separate.
+2. Do not place all website markup inside index.html.
+3. Keep each major HTML section in its own partial.
+4. Keep CSS organized by responsibility.
+5. Use JavaScript ES modules.
+6. Avoid unnecessary files and abstractions.
+7. Preserve existing working functionality.
+8. Do not duplicate existing modules.
+9. Test each milestone before proceeding.
+10. Keep documentation synchronized with actual development.
+11. Never mark unfinished functionality as completed.
+12. Follow the owner's requested development order.
+
+---
+
+## Documentation
+
+| File              | Responsibility                                   |
+| ----------------- | ------------------------------------------------ |
+| `README.md`       | Project overview and development progress        |
+| `ARCHITECTURE.md` | Technical architecture and implementation status |
+
+Both documents must be updated after meaningful development milestones.
+
+---
+
+## Deployment
+
+Planned deployment platform: Cloudflare Pages.
+
+Deployment will be configured after development, integration testing, and production build verification.
+
+---
+
+## Current Development Handoff
+
+For future development sessions:
+
+- Repository: `https://github.com/aljamiio/personal-portfolio`
+- Branch: `main`
+- Last known completed commit: `487adf1`
+- Last completed feature: Mobile menu functionality
+- Current working tree: Clean
+- Current development status: Header and navigation milestone implemented
+- Next section: Hero Section (postponed by owner)
+
+**Important:** First inspect the actual repository and Git history. Verify the latest progress before modifying any files. Do not assume that the planned architecture and actual file structure are identical.
+
+---
+
+Maintained by **Md. Jubayer Al Jami**

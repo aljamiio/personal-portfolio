@@ -2,24 +2,24 @@
 
 ## Personal Portfolio Website
 
-This document defines the technical architecture, folder responsibilities, module boundaries, development conventions, and integration strategy for the Personal Portfolio Website.
+This document defines the technical architecture, folder responsibilities, implementation rules, current development progress, and future development handoff for the Personal Portfolio Website.
 
-The purpose of this architecture is to keep the project modular, understandable, scalable, and easy to maintain.
+The primary purpose of this document is to keep the project understandable, modular, maintainable, and easy to continue across development sessions.
 
 ---
 
-## 1. Architecture Overview
+# 1. Project Architecture
 
 The project uses a modular frontend architecture based on:
 
-- HTML5 partials for page structure
-- CSS3 modules for presentation
-- Vanilla JavaScript ES Modules for functionality
-- JSON files for structured content
-- Vite for development and production builds
-- vite-plugin-html for HTML partial processing
+- HTML5 partials
+- CSS3 modular stylesheets
+- Vanilla JavaScript ES modules
+- JSON structured data
+- Vite development and build system
+- vite-plugin-html for HTML partial integration
 
-### Core Architecture Principles
+## Architecture Principles
 
 1. Separation of concerns.
 2. Single responsibility for each module.
@@ -28,597 +28,557 @@ The project uses a modular frontend architecture based on:
 5. Predictable file organization.
 6. Responsive-first development.
 7. Maintainable and readable code.
-8. Incremental implementation and testing.
+8. Incremental development.
+9. Preserve existing functionality.
+10. Documentation-driven handoff.
 
 ---
 
-## 2. Application Entry Points
+# 2. Root Project Structure
 
-### 2.1 index.html
+The root directory contains the project entry point, configuration, and documentation.
 
-`index.html` is the main HTML entry point.
+```text
+personal-portfolio/
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.mjs
+├── .gitignore
+│
+├── README.md
+├── ARCHITECTURE.md
+│
+└── src/
+    ├── html/
+    ├── css/
+    ├── js/
+    ├── data/
+    └── assets/
+```
 
-It must contain only:
-
-- HTML document declaration
-- Essential metadata
-- Page title
-- Main page structure
-- HTML partial inclusion points
-- Main JavaScript entry reference
-
-It must NOT contain:
-
-- Complete section markup
-- Large inline CSS blocks
-- Large inline JavaScript blocks
-- Repeated component markup
-
-All major page sections must be stored in separate HTML partial files.
-
-### 2.2 src/js/main.js
-
-The JavaScript entry point.
-
-Responsibilities:
-
-- Import the application bootstrap module.
-- Start application initialization.
-- Keep the entry file minimal.
-
-### 2.3 src/css/main.css
-
-The CSS entry point.
-
-Responsibilities:
-
-- Import the project's CSS modules.
-- Maintain a predictable stylesheet loading order.
-- Avoid containing all section styles directly.
+Important: This is the architectural overview. The actual directory structure must always be verified before creating or modifying files.
 
 ---
 
-## 3. HTML Architecture
+# 3. HTML Architecture
 
 Location: `src/html/`
 
-HTML is divided into layout files, page sections, and reusable components.
+HTML is divided into three responsibilities:
 
-### 3.1 layout/
+- Layout
+- Website sections
+- Reusable components
 
-Contains shared page-level structures.
+## 3.1 Layout
 
-| File        | Responsibility                    |
-| ----------- | --------------------------------- |
-| header.html | Site header and navigation markup |
-| footer.html | Footer structure                  |
+Location: `src/html/layout/`
 
-### 3.2 sections/
+| File        | Responsibility                |
+| ----------- | ----------------------------- |
+| header.html | Website header and navigation |
+| footer.html | Website footer                |
 
-Each major website section has its own HTML file.
+### Current Status
 
-| File              | Responsibility                   |
-| ----------------- | -------------------------------- |
-| hero.html         | Introduction and primary actions |
-| about.html        | Personal introduction            |
-| skills.html       | Technical skills container       |
-| projects.html     | Project listing container        |
-| education.html    | Academic information             |
-| certificates.html | Certificate listing              |
-| contact.html      | Contact section                  |
+- [x] header.html
+- [ ] footer.html
 
-### 3.3 components/
+The header partial has been implemented and used in the navigation development milestone.
 
-Contains reusable HTML fragments.
+## 3.2 Website Sections
 
-| File              | Responsibility               |
-| ----------------- | ---------------------------- |
-| social-links.html | Reusable social links markup |
+Location: `src/html/sections/`
 
-### HTML Rules
+| File              | Responsibility        | Status      |
+| ----------------- | --------------------- | ----------- |
+| hero.html         | Main introduction     | Not started |
+| about.html        | Personal introduction | Not started |
+| skills.html       | Technical skills      | Not started |
+| projects.html     | Project listing       | Not started |
+| education.html    | Academic background   | Not started |
+| certificates.html | Certificates          | Not started |
+| contact.html      | Contact information   | Not started |
 
-- Use semantic HTML5 elements.
-- Use meaningful class names.
-- Keep each partial focused on one responsibility.
-- Avoid duplicated markup.
-- Use accessible labels and attributes.
-- Maintain a consistent heading hierarchy.
-- Use unique IDs for elements that require them.
-- Keep content structure independent from styling.
+The Hero Section is intentionally postponed.
 
-### HTML Partial Integration
+Do not begin section development without the owner's instruction.
 
-`vite-plugin-html` will process the HTML partials during development and production builds.
+## 3.3 Components
 
-The include syntax and plugin configuration must be verified with the installed plugin version before implementation.
+Location: `src/html/components/`
 
-The HTML entry file must remain small and readable.
+Planned reusable components:
+
+- social-links.html
+- Other reusable fragments when required
+
+Do not create empty component files without a defined responsibility.
+
+## HTML Rules
+
+1. Use semantic HTML5.
+2. Keep each partial focused.
+3. Avoid duplicated markup.
+4. Use accessible attributes.
+5. Maintain a consistent heading hierarchy.
+6. Keep content independent from styling.
+7. Do not put all section markup inside index.html.
 
 ---
 
-## 4. CSS Architecture
+# 4. CSS Architecture
 
 Location: `src/css/`
 
-CSS is organized by responsibility.
+CSS must remain modular and organized by responsibility.
 
-### 4.1 base/
+## Planned CSS Structure
 
-Contains global styling foundations.
+```text
+css/
+│
+├── main.css
+│
+├── base/
+│   ├── reset.css
+│   ├── variables.css
+│   └── typography.css
+│
+├── layout/
+│   ├── container.css
+│   ├── header.css
+│   └── footer.css
+│
+├── components/
+│   ├── buttons.css
+│   ├── cards.css
+│   └── theme-toggle.css
+│
+├── sections/
+│   ├── hero.css
+│   ├── about.css
+│   ├── skills.css
+│   ├── projects.css
+│   ├── education.css
+│   ├── certificates.css
+│   └── contact.css
+│
+├── utilities/
+│   └── helpers.css
+│
+├── responsive/
+│   └── breakpoints.css
+│
+└── animations/
+    └── motion.css
+```
 
-| File           | Responsibility                  |
-| -------------- | ------------------------------- |
-| reset.css      | Browser style normalization     |
-| variables.css  | Design tokens and CSS variables |
-| typography.css | Font styles and text hierarchy  |
+The tree represents the intended organization, not a confirmation that every file already exists.
 
-### 4.2 layout/
+## CSS Responsibilities
 
-Contains shared page layout styles.
+| Directory   | Responsibility                      |
+| ----------- | ----------------------------------- |
+| base/       | Global reset, variables, typography |
+| layout/     | Header, footer, containers          |
+| components/ | Reusable interface components       |
+| sections/   | Individual website section styles   |
+| utilities/  | Reusable helper classes             |
+| responsive/ | Responsive breakpoints              |
+| animations/ | Reusable animations                 |
 
-| File          | Responsibility               |
-| ------------- | ---------------------------- |
-| container.css | Reusable content containers  |
-| header.css    | Header and navigation layout |
-| footer.css    | Footer layout                |
+## CSS Development Progress
 
-### 4.3 components/
+- [x] Main CSS foundation
+- [x] CSS variables foundation
+- [x] Reset foundation
+- [x] Responsive container foundation
+- [x] Header styling
+- [x] Theme toggle styling
+- [ ] Typography refinement
+- [ ] Footer styling
+- [ ] Button components
+- [ ] Card components
+- [ ] Hero section styling
+- [ ] Other section styles
+- [ ] Final responsive refinement
+- [ ] Animation system
 
-Contains reusable interface component styles.
+Only mark a CSS file as completed after verifying its implementation.
 
-| File             | Responsibility          |
-| ---------------- | ----------------------- |
-| buttons.css      | Button variants         |
-| cards.css        | Shared card styles      |
-| theme-toggle.css | Theme toggle appearance |
+## CSS Rules
 
-### 4.4 sections/
-
-Each page section has its own stylesheet.
-
-| File             | Responsibility               |
-| ---------------- | ---------------------------- |
-| hero.css         | Hero section styling         |
-| about.css        | About section styling        |
-| skills.css       | Skills section styling       |
-| projects.css     | Projects section styling     |
-| education.css    | Education section styling    |
-| certificates.css | Certificates section styling |
-| contact.css      | Contact section styling      |
-
-### 4.5 utilities/
-
-Contains small reusable helper classes.
-
-File:
-
-- `helpers.css`
-
-Examples include visually hidden utilities and reusable spacing helpers.
-
-### 4.6 responsive/
-
-File:
-
-- `breakpoints.css`
-
-Contains responsive adjustments for different viewport sizes.
-
-Responsive behavior must be tested on:
-
-- Small mobile
-- Mobile
-- Tablet
-- Laptop
-- Desktop
-
-### 4.7 animations/
-
-File:
-
-- `motion.css`
-
-Contains reusable animation and transition rules.
-
-Respect the user's reduced-motion preference with `prefers-reduced-motion`.
-
-### CSS Import Strategy
-
-`main.css` will import CSS files in a consistent order:
-
-1. Base styles
-2. Layout styles
-3. Component styles
-4. Section styles
-5. Utility styles
-6. Responsive styles
-7. Animation styles
-
-### CSS Rules
-
-- Avoid unnecessarily large stylesheets.
-- Avoid duplicate selectors.
-- Prefer reusable CSS variables.
-- Use consistent naming conventions.
-- Avoid excessive specificity.
-- Keep section-specific styles in their corresponding files.
-- Do not use inline styles for ordinary styling.
-- Ensure dark and light themes remain consistent.
+1. Use reusable CSS variables.
+2. Avoid duplicate selectors.
+3. Avoid unnecessary specificity.
+4. Keep section styles separate.
+5. Maintain dark and light theme compatibility.
+6. Respect prefers-reduced-motion.
+7. Test all responsive layouts.
 
 ---
 
-## 5. JavaScript Architecture
+# 5. JavaScript Architecture
 
 Location: `src/js/`
 
-JavaScript uses native ES Modules.
+JavaScript uses native ES modules.
 
-### 5.1 main.js
+## Main Responsibilities
 
-The application entry point.
+- Application initialization
+- Theme management
+- Navigation
+- Mobile menu
+- Future section functionality
+- Data loading and rendering
 
-Responsibilities:
+## Current JavaScript Progress
 
-- Import the core application.
-- Start initialization.
+### Application Foundation
 
-### 5.2 core/
+- [x] main.js
+- [x] Application initialization
+- [x] Theme initialization
 
-File:
+### Theme Functionality
 
-- `app.js`
+- [x] Theme functionality
+- [x] System theme detection
+- [ ] Final theme persistence verification
+- [ ] Full theme accessibility verification
 
-Responsibilities:
+### Navigation Functionality
 
-- Coordinate application initialization.
-- Initialize application modules in a predictable order.
-- Keep individual feature logic outside the core module.
+- [x] Navigation implementation
+- [x] Mobile menu functionality
+- [ ] Full browser and responsive QA
 
-### 5.3 modules/
+### Future Feature Modules
 
-Contains independent application features.
+| Module       | Responsibility              | Status      |
+| ------------ | --------------------------- | ----------- |
+| Hero         | Hero interactions           | Not started |
+| About        | About section functionality | Not started |
+| Skills       | Skills data and rendering   | Not started |
+| Projects     | Project data and rendering  | Not started |
+| Certificates | Certificate functionality   | Not started |
+| Contact      | Contact functionality       | Not started |
+| Animations   | Interactive animations      | Not started |
 
-#### theme/
+Do not create future modules until their development milestone begins.
 
-| File             | Responsibility           |
-| ---------------- | ------------------------ |
-| theme.js         | Theme management         |
-| theme-storage.js | Persist theme preference |
-| theme-toggle.js  | Theme toggle interaction |
+## JavaScript Rules
 
-#### navigation/
-
-| File           | Responsibility          |
-| -------------- | ----------------------- |
-| navigation.js  | Navigation behavior     |
-| mobile-menu.js | Mobile menu interaction |
-
-#### skills/
-
-| File               | Responsibility                  |
-| ------------------ | ------------------------------- |
-| skills.js          | Skills feature initialization   |
-| skills-data.js     | Skills data access              |
-| skills-renderer.js | Render skills into the page     |
-| skill-card.js      | Create an individual skill card |
-
-#### projects/
-
-| File                 | Responsibility                  |
-| -------------------- | ------------------------------- |
-| projects.js          | Projects feature initialization |
-| projects-data.js     | Project data access             |
-| projects-renderer.js | Render project cards            |
-
-#### certificates/
-
-Reserved for certificate-related functionality.
-
-Modules will be introduced when the corresponding development milestone begins.
-
-#### contact/
-
-Reserved for contact-related functionality.
-
-#### animations/
-
-Reserved for reusable animation behavior.
-
-### 5.4 utils/
-
-Contains reusable JavaScript helpers.
-
-| File          | Responsibility                     |
-| ------------- | ---------------------------------- |
-| fetch-json.js | Shared JSON fetching functionality |
-| dom.js        | Reusable DOM helper functions      |
-
-### JavaScript Rules
-
-- Use ES Module imports and exports.
-- Keep functions focused.
-- Avoid global variables.
-- Avoid unnecessary dependencies.
-- Separate data access from DOM rendering.
-- Handle errors explicitly.
-- Validate fetched data where appropriate.
-- Avoid duplicating logic between features.
-- Do not initialize modules before required HTML elements are available.
+1. Use ES module imports and exports.
+2. Keep functions focused.
+3. Avoid global variables.
+4. Avoid unnecessary dependencies.
+5. Separate data access from DOM rendering.
+6. Handle errors explicitly.
+7. Avoid duplicate functionality.
+8. Initialize modules only when required elements are available.
 
 ---
 
-## 6. Data Architecture
+# 6. Data Architecture
 
 Location: `src/data/`
 
-Website content is stored separately from HTML and JavaScript.
+Planned structured data:
 
-| File              | Responsibility          |
-| ----------------- | ----------------------- |
-| profile.json      | Personal information    |
-| skills.json       | Technical skills        |
-| projects.json     | Project information     |
-| education.json    | Academic background     |
-| experience.json   | Professional experience |
-| certificates.json | Certificates            |
-| social-links.json | Social profiles         |
+| File              | Responsibility       |
+| ----------------- | -------------------- |
+| profile.json      | Personal information |
+| skills.json       | Technical skills     |
+| projects.json     | Project information  |
+| education.json    | Academic background  |
+| experience.json   | Experience           |
+| certificates.json | Certificates         |
+| social-links.json | Social profiles      |
 
-### Data Rules
+Data architecture will be implemented progressively.
 
-- Store structured content in JSON.
-- Keep JSON valid and consistently formatted.
-- Avoid hardcoding repeated content in HTML.
-- Use JavaScript modules to retrieve and render data.
-- Keep data structure predictable.
+Rules:
+
+- Keep JSON valid.
+- Separate content from presentation.
+- Avoid unnecessary hardcoded repeated content.
 - Handle loading and error states.
+- Verify actual data filenames before using them.
 
 ---
 
-## 7. Assets Architecture
+# 7. Assets Architecture
 
 Location: `src/assets/`
 
-| Directory           | Responsibility           |
-| ------------------- | ------------------------ |
-| images/profile/     | Profile images           |
-| images/projects/    | Project screenshots      |
-| images/backgrounds/ | Background images        |
-| icons/              | Website icons            |
-| fonts/              | Local font files         |
-| documents/          | CV and related documents |
-
-Assets must be organized by purpose.
-
-Use descriptive filenames and optimized image formats.
-
----
-
-## 8. Application Initialization Flow
-
-The intended initialization flow is:
+Planned organization:
 
 ```text
-index.html
-    |
-    v
-HTML partial processing
-    |
-    v
-Rendered page structure
-    |
-    v
-src/js/main.js
-    |
-    v
-core/app.js
-    |
-    +-------------------+
-    |                   |
-    v                   v
-Theme Module      Navigation Module
-    |                   |
-    v                   v
-Theme Setup        Menu Setup
-    |
-    v
-Feature Modules
-    |
-    +-------------------+
-    |         |         |
-    v         v         v
-  Skills   Projects  Certificates
-    |         |         |
-    v         v         v
-  JSON      JSON      JSON
-    |         |         |
-    v         v         v
- Render     Render    Render
+assets/
+├── images/
+│   ├── profile/
+│   ├── projects/
+│   └── backgrounds/
+│
+├── icons/
+├── fonts/
+└── documents/
 ```
 
-Each module should initialize independently and handle missing optional elements safely.
+Assets must be organized by purpose and use descriptive filenames.
 
 ---
 
-## 9. Vite and Build Configuration
+# 8. Vite Configuration
 
-The project uses Vite as its development server and build tool.
+The project uses Vite.
 
-The `vite.config.js` file is responsible for:
+Configuration file:
 
-- Vite configuration
-- HTML partial plugin integration
-- Build configuration
-- Any required path or asset settings
+`vite.config.mjs`
 
-The `package.json` file is responsible for:
+Package configuration:
 
-- Project metadata
-- Development scripts
-- Build scripts
-- Preview scripts
-- Dependency management
+`package.json`
 
-The plugin configuration must be tested with the actual installed versions.
+Responsibilities:
 
-Do not assume that a configuration works without running the development server and production build.
+- Development server
+- HTML partial processing
+- JavaScript module processing
+- CSS processing
+- Production builds
+
+## Required Commands
+
+```bash
+npm run dev
+npm run build
+npm run preview
+```
+
+Always verify the installed plugin version and actual configuration before making changes.
+
+A successful production build must be verified after meaningful implementation changes.
 
 ---
 
-## 10. Naming Conventions
+# 9. Current Development Progress
 
-### Files and Directories
+This section is the primary development handoff reference.
 
-Use lowercase names with hyphens where appropriate.
+## Completed Milestones
 
-Examples:
+| Milestone | Description                                     | Status      |
+| --------- | ----------------------------------------------- | ----------- |
+| 01        | Repository and project foundation               | Completed   |
+| 02        | Vite configuration and HTML partial integration | Completed   |
+| 03        | Modular CSS foundation                          | Completed   |
+| 04        | JavaScript application foundation               | Completed   |
+| 05        | Responsive header styling                       | Completed   |
+| 06        | Theme toggle and system theme detection         | Implemented |
+| 07        | Header and navigation functionality             | Implemented |
+
+## Latest Git Information
+
+Last verified Git status:
 
 ```text
-theme-toggle.css
-mobile-menu.js
-social-links.html
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
 ```
 
-### JavaScript
-
-- Variables: `camelCase`
-- Functions: `camelCase`
-- Classes: `PascalCase`
-- Constants: `UPPER_SNAKE_CASE` when appropriate
-
-### CSS
-
-Use clear, descriptive class names and a consistent naming approach.
-
-Example:
-
-```css
-.hero {
-}
-.hero__content {
-}
-.hero__title {
-}
-.hero__description {
-}
-.hero__actions {
-}
-```
-
-### HTML
-
-Use semantic elements and descriptive IDs and classes.
-
----
-
-## 11. Development and Testing Strategy
-
-Development follows small, testable milestones.
-
-For every milestone:
-
-1. Identify the feature and its responsibilities.
-2. Create only the necessary files.
-3. Implement the feature.
-4. Test the development server.
-5. Test the feature in the browser.
-6. Check responsive behavior where relevant.
-7. Fix errors before continuing.
-8. Commit the completed work.
-9. Update documentation.
-
-### Testing Requirements
-
-- Development server starts successfully.
-- HTML partials render correctly.
-- CSS modules load correctly.
-- JavaScript modules initialize correctly.
-- JSON data loads successfully.
-- Theme switching works.
-- Navigation works on desktop and mobile.
-- No unexpected browser console errors.
-- Production build completes successfully.
-
----
-
-## 12. Git Workflow
-
-Use small and meaningful commits.
-
-Examples:
+Latest known commits:
 
 ```text
-chore: initialize repository
-build: configure vite
-build: integrate html partials
-style: create css foundation
-feat: implement navigation
-feat: implement hero section
-fix: correct theme persistence
-docs: update architecture
+487adf1 feat(navigation): add mobile menu functionality
+40bc176 feat(theme): improve system theme detection
+605d12b feat(js): initialize portfolio application
+6bb9e63 feat(css): implement responsive header styling
+db72816 feat(css): implement theme toggle styles
 ```
 
-Avoid combining unrelated features into one commit.
+Last completed feature:
+
+**Mobile menu functionality**
+
+The latest commit is synchronized with `origin/main`.
 
 ---
 
-## 13. Architecture Maintenance Rules
+# 10. Development Roadmap
 
-The architecture must remain understandable as the project grows.
+The following milestones are planned.
 
-- Do not place all HTML in `index.html`.
-- Do not place all CSS in `main.css`.
-- Do not place all JavaScript in `main.js`.
-- Do not create empty modules without a planned responsibility.
-- Do not duplicate components unnecessarily.
-- Do not introduce dependencies without a clear reason.
-- Keep README and architecture documentation synchronized.
-- Update documentation whenever the actual architecture changes.
-- Preserve existing working features during refactoring.
-- Prefer simple solutions over unnecessary abstraction.
+| Order | Feature                           | Status      |
+| ----- | --------------------------------- | ----------- |
+| 01    | Project foundation                | Completed   |
+| 02    | Vite and HTML partial integration | Completed   |
+| 03    | CSS foundation                    | Completed   |
+| 04    | JavaScript foundation             | Completed   |
+| 05    | Header and navigation             | Implemented |
+| 06    | Hero Section                      | Not started |
+| 07    | About Section                     | Not started |
+| 08    | Skills Section                    | Not started |
+| 09    | Projects Section                  | Not started |
+| 10    | Education Section                 | Not started |
+| 11    | Certificates Section              | Not started |
+| 12    | Contact Section                   | Not started |
+| 13    | Footer                            | Not started |
+| 14    | Final theme refinement            | Pending     |
+| 15    | Animations                        | Not started |
+| 16    | Accessibility and responsive QA   | Pending     |
+| 17    | Production and deployment         | Not started |
 
 ---
 
-## 14. Deployment Architecture
+# 11. Development Workflow
 
-The planned production hosting platform is Cloudflare Pages.
+Every development milestone must follow these steps:
 
-The deployment workflow will be:
+1. Inspect the existing repository.
+2. Check the latest Git status and commit history.
+3. Identify the next requested milestone.
+4. Inspect relevant existing files.
+5. Explain the files to be created or modified.
+6. Provide complete code.
+7. Implement one small feature at a time.
+8. Test the development server.
+9. Test the feature in the browser.
+10. Run the production build.
+11. Fix all errors.
+12. Update README.md.
+13. Update ARCHITECTURE.md.
+14. Commit and push the completed work.
 
-```text
-Local Development
-       |
-       v
-Git Commit
-       |
-       v
-GitHub Repository
-       |
-       v
-Production Build
-       |
-       v
+## Git Commands
+
+```bash
+git status
+git add .
+git commit -m "feat(scope): description"
+git push origin main
+```
+
+Do not combine unrelated features into one commit.
+
+---
+
+# 12. Important Rules for Future Development Sessions
+
+Any future development session must follow these rules.
+
+1. Read README.md first.
+2. Read ARCHITECTURE.md.
+3. Check the current Git status.
+4. Inspect the latest commit history.
+5. Inspect the actual project folder structure.
+6. Verify existing files before creating anything.
+7. Never assume planned files already exist.
+8. Never overwrite working functionality unnecessarily.
+9. Follow the owner's requested development order.
+10. Work incrementally.
+11. Provide exact file paths and complete code.
+12. Test before committing.
+13. Keep both documentation files synchronized.
+
+## Development Order Restriction
+
+The Hero Section has intentionally been postponed by the owner.
+
+Do not start Hero Section development until the owner explicitly requests it.
+
+The next development milestone must be selected according to the owner's instruction after documentation is updated.
+
+---
+
+# 13. Architecture Maintenance
+
+The architecture must remain simple and maintainable.
+
+- Do not place all HTML in index.html.
+- Do not place all CSS in main.css.
+- Do not place all JavaScript in main.js.
+- Do not create unnecessary empty files.
+- Do not duplicate modules.
+- Do not introduce unnecessary dependencies.
+- Preserve existing working features.
+- Keep README.md and ARCHITECTURE.md synchronized.
+- Update the actual structure when architecture changes.
+
+---
+
+# 14. Deployment Architecture
+
+Planned deployment platform:
+
 Cloudflare Pages
-       |
-       v
-Public Portfolio Website
-```
 
-Deployment settings will be documented in `docs/DEPLOYMENT.md` after the production build has been verified.
+Deployment will begin after:
 
----
-
-## 15. Current Architecture Status
-
-**Status: Planned — Implementation Not Started**
-
-The architecture is the approved foundation for the new repository.
-
-Individual files, modules, configurations, and features will be implemented and tested progressively.
-
-A planned component must not be marked as implemented until it has been created and verified.
+- Website sections are completed.
+- Responsive testing is completed.
+- Accessibility checks are completed.
+- Production build succeeds.
+- Final integration testing is completed.
 
 ---
 
-**Maintainer:** Md. Jubayer Al Jami
+# 15. Final Development Handoff
 
-**Project:** Personal Portfolio Website
+## Current Position
+
+Project: Personal Portfolio Website
+
+Repository:
+
+https://github.com/aljamiio/personal-portfolio
+
+Branch: `main`
+
+Last known commit:
+
+`487adf1 feat(navigation): add mobile menu functionality`
+
+Git status:
+
+`working tree clean`
+
+Last completed development:
+
+- Responsive header
+- Theme toggle styling
+- System theme detection
+- JavaScript initialization
+- Header navigation
+- Mobile menu functionality
+
+## Current Instruction
+
+The owner has requested documentation updates before starting another website section.
+
+Hero Section development is postponed.
+
+## Required Starting Procedure for the Next Session
+
+Before writing any code:
+
+1. Read this architecture document.
+2. Read README.md.
+3. Inspect the current GitHub repository.
+4. Check the latest commits.
+5. Verify the actual local file structure.
+6. Ask which development milestone the owner wants to start if it has not been specified.
+
+**Never restart completed work without a technical reason.**
+
+---
+
+Maintained by Md. Jubayer Al Jami
