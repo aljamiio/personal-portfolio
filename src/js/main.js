@@ -5,10 +5,14 @@
    Purpose: Central JavaScript Entry Point
    ========================================= */
 
+import { initializeTheme } from "./modules/theme.js";
+
 /**
  * Initialize the portfolio application.
  */
 function initializePortfolio() {
+    initializeTheme();
+
     console.log("Personal Portfolio Website Initialized.");
 }
 

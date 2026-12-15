@@ -32,9 +32,8 @@
 
 /* =========================================
    COMPONENTS
-   Future CSS imports will be added here.
    ========================================= */
-
+@import "./components/theme-toggle.css";
 
 /* =========================================
    UTILITIES
