@@ -3,14 +3,18 @@
    SITE HEADER
    Project: Personal Portfolio Website
    Purpose: Header Layout, Styling & Motion
-   ========================================= */
+========================================= */
 
-/* Header Wrapper */
+
+/* =========================================
+   1. HEADER WRAPPER
+========================================= */
 
 .site-header {
-    width: 100%;
     position: relative;
     z-index: 100;
+
+    width: 100%;
 
     background-color: var(--color-background);
     border-bottom: 1px solid var(--color-border);
@@ -20,7 +24,10 @@
         border-color var(--transition-base);
 }
 
-/* Header Container */
+
+/* =========================================
+   2. HEADER CONTAINER
+========================================= */
 
 .header-container {
     min-height: var(--header-height);
@@ -32,7 +39,10 @@
     gap: var(--spacing-xl);
 }
 
-/* Brand Logo */
+
+/* =========================================
+   3. BRAND LOGO
+========================================= */
 
 .site-logo {
     display: inline-flex;
@@ -40,12 +50,13 @@
 
     flex-shrink: 0;
 
+    color: var(--color-heading);
+
     font-size: var(--font-size-2xl);
     font-weight: var(--font-weight-bold);
 
-    color: var(--color-heading);
-
     text-decoration: none;
+    white-space: nowrap;
 
     transition:
         color var(--transition-fast),
@@ -61,7 +72,10 @@
     color: var(--color-accent);
 }
 
-/* Primary Navigation */
+
+/* =========================================
+   4. PRIMARY NAVIGATION
+========================================= */
 
 .primary-navigation {
     display: flex;
@@ -70,7 +84,10 @@
     margin-inline: auto;
 }
 
-/* Navigation List */
+
+/* =========================================
+   5. NAVIGATION LIST
+========================================= */
 
 .nav-list {
     display: flex;
@@ -79,16 +96,24 @@
     gap: var(--spacing-xl);
 
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-/* Navigation Items */
+
+/* =========================================
+   6. NAVIGATION ITEMS
+========================================= */
 
 .nav-item {
     display: flex;
     align-items: center;
 }
 
-/* Navigation Links */
+
+/* =========================================
+   7. NAVIGATION LINKS
+========================================= */
 
 .nav-link {
     position: relative;
@@ -108,6 +133,7 @@
 
     transition: color var(--transition-base);
 }
+
 
 /* Navigation Underline */
 
@@ -129,16 +155,24 @@
     transition: transform var(--transition-base);
 }
 
-.nav-link:hover {
+
+/* Navigation Hover & Active States */
+
+.nav-link:hover,
+.nav-link.active {
     color: var(--color-primary);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
     transform: scaleX(1);
     transform-origin: left;
 }
 
-/* Contact Button */
+
+/* =========================================
+   8. HEADER CONTACT BUTTON
+========================================= */
 
 .header-contact-link {
     display: inline-flex;
@@ -170,6 +204,8 @@
 }
 
 .header-contact-link:hover {
+    color: #ffffff;
+
     background-color: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
 
@@ -181,7 +217,25 @@
     transform: translateY(0);
 }
 
-/* Responsive Layout */
+
+/* =========================================
+   9. KEYBOARD ACCESSIBILITY
+========================================= */
+
+.site-logo:focus-visible,
+.nav-link:focus-visible,
+.header-contact-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+
+/* =========================================
+   10. RESPONSIVE LAYOUT
+========================================= */
+
+/* Tablet & Small Laptop */
 
 @media (max-width: 900px) {
 
@@ -195,10 +249,14 @@
 
 }
 
+
+/* Tablet & Mobile */
+
 @media (max-width: 768px) {
 
     .header-container {
         min-height: 72px;
+
         flex-wrap: wrap;
 
         padding-block: var(--spacing-md);
@@ -208,6 +266,7 @@
         order: 3;
 
         width: 100%;
+
         justify-content: center;
     }
 
@@ -219,6 +278,9 @@
     }
 
 }
+
+
+/* Small Mobile */
 
 @media (max-width: 480px) {
 
@@ -245,7 +307,10 @@
 
 }
 
-/* Reduced Motion Accessibility */
+
+/* =========================================
+   11. REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -256,4 +321,24 @@
         transition: none;
     }
 
+    .site-logo:hover,
+    .header-contact-link:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+  12. HEADER ACTIONS
+========================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: var(--spacing-md);
+
+    flex-shrink: 0;
 }
