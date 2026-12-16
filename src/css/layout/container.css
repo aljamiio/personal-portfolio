@@ -3,63 +3,76 @@
    CONTAINER SYSTEM
    Project: Personal Portfolio Website
    Purpose: Global Layout Foundation
-   ========================================= */
+========================================= */
 
-/* Main Container
-   ----------------------------------------- */
+/* ==============================
+   Main Container
+============================== */
 
 .container {
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-width, 1200px);
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: var(--spacing-lg, 24px);
 }
 
-/* Wide Container
-   ----------------------------------------- */
+/* ==============================
+   Wide Container
+============================== */
 
 .container-wide {
     width: 100%;
-    max-width: 1400px;
+    max-width: var(--container-wide, 1400px);
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: var(--spacing-lg, 24px);
 }
 
-/* Narrow Container
-   ----------------------------------------- */
+/* ==============================
+   Narrow Container
+============================== */
 
 .container-narrow {
     width: 100%;
-    max-width: 800px;
+    max-width: var(--container-narrow, 800px);
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: var(--spacing-lg, 24px);
 }
 
-/* Full Width Container
-   ----------------------------------------- */
+/* ==============================
+   Full Width Container
+============================== */
 
 .container-fluid {
     width: 100%;
-    padding-inline: 24px;
+    padding-inline: var(--spacing-lg, 24px);
 }
 
-/* Responsive Adjustments
-   ----------------------------------------- */
+/* ==============================
+   Tablet Responsive
+============================== */
 
 @media (max-width: 768px) {
+
     .container,
     .container-wide,
     .container-narrow,
     .container-fluid {
         padding-inline: 20px;
     }
+
 }
 
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
 @media (max-width: 480px) {
+
     .container,
     .container-wide,
     .container-narrow,
     .container-fluid {
-        padding-inline: 16px;
+        padding-inline: var(--spacing-md, 16px);
     }
+
 }
