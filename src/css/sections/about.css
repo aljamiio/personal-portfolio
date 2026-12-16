@@ -5,28 +5,39 @@
    Purpose: About Section Layout & Styling
 ========================================= */
 
-/* About Section */
+/* ==============================
+   About Section
+============================== */
+
 .about {
-    padding: 100px 0;
+    padding-block: 100px;
     background-color: var(--color-background);
 }
 
-/* About Container */
+/* ==============================
+   About Container
+============================== */
+
 .about__container {
-    width: min(100% - 48px, 1140px);
+    width: 100%;
+    max-width: var(--container-width, 1200px);
     margin-inline: auto;
+    padding-inline: var(--spacing-lg, 24px);
 }
 
-/* Section Header */
+/* ==============================
+   Section Header
+============================== */
+
 .about__header {
-    margin-bottom: 48px;
+    margin-bottom: var(--spacing-2xl, 48px);
 }
 
 .about__eyebrow {
-    margin-bottom: 12px;
+    margin-bottom: var(--spacing-sm, 8px);
     color: var(--color-primary);
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--font-size-sm, 0.875rem);
+    font-weight: var(--font-weight-semibold, 600);
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -34,50 +45,59 @@
 .about__title {
     color: var(--color-heading);
     font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 700;
-    line-height: 1.2;
+    font-weight: var(--font-weight-bold, 700);
+    line-height: var(--line-height-heading, 1.2);
 }
 
-/* About Content */
+/* ==============================
+   About Content
+============================== */
+
 .about__content {
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    gap: 64px;
+    gap: var(--spacing-3xl, 64px);
     align-items: start;
 }
 
-/* About Text */
+/* ==============================
+   About Text
+============================== */
+
 .about__subtitle {
     margin-bottom: 20px;
     color: var(--color-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: var(--font-size-2xl, 1.5rem);
+    font-weight: var(--font-weight-semibold, 600);
     line-height: 1.4;
 }
 
 .about__description {
     margin-bottom: 18px;
     color: var(--color-text);
-    font-size: 1rem;
+    font-size: var(--font-size-base, 1rem);
     line-height: 1.8;
 }
 
-/* Personal Information */
+/* ==============================
+   Personal Information
+============================== */
+
 .about__details {
     display: flex;
     flex-direction: column;
     gap: 0;
-    padding: 8px 24px;
+    padding: var(--spacing-sm, 8px) var(--spacing-lg, 24px);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 12px;
+    border-radius: var(--radius-lg, 12px);
 }
 
 .about__detail {
     display: flex;
     flex-direction: column;
     gap: 7px;
-    padding: 18px 0;
+    padding-block: 18px;
     border-bottom: 1px solid var(--color-border);
 }
 
@@ -88,7 +108,7 @@
 .about__detail-label {
     color: var(--color-primary);
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold, 700);
     letter-spacing: 1px;
     text-transform: uppercase;
 }
@@ -100,31 +120,40 @@
     overflow-wrap: anywhere;
 }
 
-/* Tablet Responsive */
+/* ==============================
+   Tablet Responsive
+============================== */
+
 @media (max-width: 992px) {
+
     .about {
-        padding: 80px 0;
+        padding-block: 80px;
     }
 
     .about__content {
         grid-template-columns: 1fr 1fr;
         gap: 36px;
     }
+
 }
 
-/* Mobile Responsive */
+/* ==============================
+   Mobile Responsive
+============================== */
+
 @media (max-width: 768px) {
+
     .about {
-        padding: 64px 0;
+        padding-block: 64px;
     }
 
     .about__header {
-        margin-bottom: 32px;
+        margin-bottom: var(--spacing-xl, 32px);
     }
 
     .about__content {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: var(--spacing-xl, 32px);
     }
 
     .about__subtitle {
@@ -134,16 +163,25 @@
     .about__details {
         padding-inline: 20px;
     }
+
+    .about__container {
+        padding-inline: 20px;
+    }
+
 }
 
-/* Small Mobile */
+/* ==============================
+   Small Mobile Responsive
+============================== */
+
 @media (max-width: 480px) {
+
     .about {
-        padding: 52px 0;
+        padding-block: 52px;
     }
 
     .about__container {
-        width: min(100% - 32px, 1140px);
+        padding-inline: var(--spacing-md, 16px);
     }
 
     .about__description {
@@ -153,4 +191,5 @@
     .about__detail-value {
         font-size: 0.9rem;
     }
+
 }
