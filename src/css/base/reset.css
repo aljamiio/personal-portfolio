@@ -3,9 +3,12 @@
    CSS RESET
    Project: Personal Portfolio Website
    Purpose: Consistent Browser Defaults
-   ========================================= */
+========================================= */
 
-/* Box Sizing */
+
+/* =========================================
+   BOX SIZING
+========================================= */
 
 *,
 *::before,
@@ -13,27 +16,39 @@
     box-sizing: border-box;
 }
 
-/* Remove Default Spacing */
+
+/* =========================================
+   REMOVE DEFAULT SPACING
+========================================= */
 
 * {
     margin: 0;
     padding: 0;
 }
 
-/* HTML */
+
+/* =========================================
+   HTML
+========================================= */
 
 html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height, 80px);
 }
 
-/* Body */
+
+/* =========================================
+   BODY
+========================================= */
 
 body {
     min-height: 100vh;
 }
 
-/* Media Elements */
+
+/* =========================================
+   MEDIA ELEMENTS
+========================================= */
 
 img,
 picture,
@@ -48,7 +63,10 @@ img {
     height: auto;
 }
 
-/* Form Elements */
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
 
 input,
 button,
@@ -57,50 +75,110 @@ select {
     font: inherit;
 }
 
-/* Buttons */
+
+/* =========================================
+   BUTTONS
+========================================= */
 
 button {
     cursor: pointer;
     border: none;
 }
 
-/* Links */
+
+/* =========================================
+   LINKS
+========================================= */
 
 a {
     color: inherit;
     text-decoration: none;
 }
 
-/* Lists */
+
+/* =========================================
+   LISTS
+========================================= */
 
 ul,
 ol {
     list-style: none;
 }
 
-/* Selection */
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
 
 ::selection {
     color: #ffffff;
     background-color: var(--color-primary, #026372);
 }
 
-/* Accessibility: Focus */
+
+/* =========================================
+   ACCESSIBILITY: FOCUS
+========================================= */
 
 :focus-visible {
     outline: 3px solid var(--color-accent, #18b6a4);
     outline-offset: 3px;
 }
 
-/* Accessibility: Reduced Motion */
+
+/* =========================================
+   ACCESSIBILITY: SKIP NAVIGATION
+========================================= */
+
+.skip-link {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    z-index: 9999;
+
+    padding: 12px 20px;
+
+    background-color: var(--color-primary, #026372);
+    color: #ffffff;
+
+    border-radius: var(--radius-md, 8px);
+
+    font-size: var(--font-size-sm, 0.875rem);
+    font-weight: var(--font-weight-semibold, 600);
+
+    text-decoration: none;
+
+    transform: translateY(-150%);
+
+    transition: transform var(--transition-fast, 150ms ease);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.skip-link:focus-visible {
+    outline: 3px solid var(--color-accent, #18b6a4);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   ACCESSIBILITY: REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
+
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+
         transition-duration: 0.01ms !important;
     }
+
 }
