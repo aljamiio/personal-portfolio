@@ -2,7 +2,7 @@
 
 A modern, responsive, and maintainable personal portfolio website built with HTML5, CSS3, Vanilla JavaScript, and Vite.
 
-The project follows a modular architecture with separate HTML partials, CSS modules, JavaScript ES modules, and structured JSON data.
+The project follows a modular architecture with separate HTML partials, CSS modules, JavaScript ES modules, and structured content.
 
 ---
 
@@ -21,6 +21,7 @@ The purpose of this project is to build a professional personal portfolio websit
 - Smooth and purposeful animations
 - Optimized production builds
 - Easy future maintenance
+- Scalable and organized project architecture
 
 ---
 
@@ -39,18 +40,91 @@ The purpose of this project is to build a professional personal portfolio websit
 
 ## Technology Stack
 
-| Technology            | Purpose                           |
-| --------------------- | --------------------------------- |
-| HTML5                 | Website structure                 |
-| CSS3                  | Styling and responsive layouts    |
-| Vanilla JavaScript    | Interactive functionality         |
-| JavaScript ES Modules | Modular application logic         |
-| JSON                  | Structured website content        |
-| Vite                  | Development server and build tool |
-| vite-plugin-html      | HTML partial integration          |
-| Git                   | Version control                   |
-| GitHub                | Repository hosting                |
-| Cloudflare Pages      | Planned deployment                |
+| Technology             | Purpose                           |
+| ---------------------- | --------------------------------- |
+| HTML5                  | Website structure                 |
+| CSS3                   | Styling and responsive layouts    |
+| Vanilla JavaScript     | Interactive functionality         |
+| JavaScript ES Modules  | Modular application logic         |
+| Vite                   | Development server and build tool |
+| @easy-vite/plugin-html | HTML partial integration          |
+| Local Storage          | Theme preference persistence      |
+| Git                    | Version control                   |
+| GitHub                 | Repository hosting                |
+| Cloudflare Pages       | Planned deployment                |
+
+---
+
+## Project Architecture
+
+```text
+personal-portfolio/
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.mjs
+├── README.md
+├── ARCHITECTURE.md
+│
+├── public/
+│   └── images/
+│       └── profile.png
+│
+├── src/
+│   │
+│   ├── css/
+│   │   ├── main.css
+│   │   │
+│   │   ├── base/
+│   │   │   ├── reset.css
+│   │   │   ├── typography.css
+│   │   │   └── variables.css
+│   │   │
+│   │   ├── components/
+│   │   │   ├── developer-console.css
+│   │   │   └── theme-toggle.css
+│   │   │
+│   │   ├── layout/
+│   │   │   ├── container.css
+│   │   │   └── header.css
+│   │   │
+│   │   └── sections/
+│   │       ├── about.css
+│   │       ├── hero.css
+│   │       └── skills.css
+│   │
+│   ├── html/
+│   │   ├── components/
+│   │   │   ├── developer-console.html
+│   │   │   └── social-links.html
+│   │   │
+│   │   ├── layout/
+│   │   │   ├── header.html
+│   │   │   └── footer.html
+│   │   │
+│   │   └── sections/
+│   │       ├── about.html
+│   │       ├── certificates.html
+│   │       ├── contact.html
+│   │       ├── education.html
+│   │       ├── hero.html
+│   │       ├── projects.html
+│   │       └── skills.html
+│   │
+│   └── js/
+│       ├── main.js
+│       │
+│       └── modules/
+│           ├── developer-console.js
+│           ├── navigation.js
+│           └── theme.js
+│
+└── dist/
+    └── Generated production build
+```
+
+Note: The `dist/` directory is generated during production builds and is not maintained as source code.
 
 ---
 
@@ -58,68 +132,116 @@ The purpose of this project is to build a professional personal portfolio websit
 
 **Status: Active Development**
 
-The project foundation, modular CSS architecture, JavaScript initialization, theme functionality, header navigation, and Hero Section implementation are in place.
+The project foundation, modular architecture, theme functionality, responsive header, navigation, Hero Section, About Section, and Skills Section have been implemented.
 
-Development is being completed incrementally. Each milestone is implemented, tested, and committed separately.
+Development is progressing incrementally. Each milestone is implemented, tested, and committed separately.
 
 ### Completed Development
 
+#### Project Foundation
+
 - [x] Repository and project foundation
-- [x] Vite configuration and HTML partial integration
-- [x] Modular CSS foundation
-- [x] CSS reset and global design variables
+- [x] Vite configuration
+- [x] HTML partial integration
+- [x] Modular project architecture
+- [x] Central CSS entry point
+- [x] JavaScript application initialization
+
+#### CSS Foundation
+
+- [x] CSS reset
+- [x] Global CSS variables
 - [x] Typography foundation
 - [x] Responsive container foundation
-- [x] JavaScript application initialization
+- [x] Header styling
 - [x] Theme toggle styling
+
+#### JavaScript Foundation
+
+- [x] JavaScript entry point
+- [x] Application initialization
 - [x] Theme functionality
 - [x] System theme detection
-- [x] Header HTML partial
-- [x] Header navigation styling
+- [x] Theme preference persistence
 - [x] Navigation functionality
 - [x] Mobile menu functionality
-- [x] About Section HTML integration
-- [x] Hero Section HTML structure
-- [x] Hero profile picture integration
+
+#### Header and Navigation
+
+- [x] Header HTML partial
+- [x] Primary navigation
+- [x] Responsive header layout
+- [x] Mobile navigation functionality
+- [x] Theme toggle integration
+
+#### Hero Section
+
+- [x] Hero HTML structure
+- [x] Hero CSS implementation
+- [x] Profile picture integration
 - [x] Circular profile picture styling
-- [x] Professional two-column Hero layout
-- [x] Hero typography and CTA buttons
-- [x] Hero entrance animations
-- [x] Profile picture floating animation
-- [x] Hero responsive styling
-- [x] Hero dark and light theme compatibility
-- [x] Skip Navigation accessibility styling
+- [x] Professional hero layout
+- [x] Hero typography
+- [x] Call-to-action buttons
+- [x] Entrance animations
+- [x] Responsive styling
+- [x] Light and dark theme compatibility
+
+#### About Section
+
+- [x] About Section HTML structure
+- [x] About Section CSS implementation
+- [x] Main page integration
+
+#### Skills Section
+
+- [x] Skills Section HTML structure
+- [x] Programming Languages category
+- [x] Frontend Development category
+- [x] Backend Development category
+- [x] Database Management category
+- [x] Skills card layout
+- [x] Responsive CSS grid
+- [x] Skill tag styling
+- [x] Hover interactions
+- [x] Left-aligned section heading
+- [x] Light and dark theme variable integration
 - [x] Reduced Motion support
+- [x] Main stylesheet integration
+- [x] Main page HTML integration
+- [x] Production build verification
 
 ### Current Development Position
 
-**Last implemented feature:** Professional Hero Section with profile picture and animations.
+**Last implemented feature:** Skills Section implementation and integration.
 
-**Current working files:**
+**Current Skills Categories:**
 
-- `html/sections/hero.html`
-- `src/css/sections/hero.css`
-- `src/css/base/reset.css`
+| Category              | Technologies                                      |
+| --------------------- | ------------------------------------------------- |
+| Programming Languages | C, C++, Java, Python, JavaScript, TypeScript, PHP |
+| Frontend Development  | HTML, CSS, React, Tailwind CSS                    |
+| Backend Development   | Node.js, Express.js                               |
+| Database Management   | MongoDB, MySQL, SQL                               |
+
+**Current Working Files:**
+
+- `index.html`
+- `src/html/sections/skills.html`
+- `src/css/sections/skills.css`
 - `src/css/main.css`
-- `public/images/profile.png`
+- `src/html/sections/hero.html`
+- `src/html/sections/about.html`
+- `src/css/sections/hero.css`
+- `src/css/sections/about.css`
 
-**Last known build result:** Successful Vite production build before the latest reset.css update.
+**Latest Development Milestone:**
 
-**Git status:** Latest Hero Section changes are awaiting final verification and commit.
+Skills Section has been implemented, integrated into the main page, and committed to the GitHub repository.
 
 **Branch:** `main`
 
 **Remote:** `origin/main`
-
-### Next Development Milestone
-
-1. Complete Hero Section browser verification.
-2. Refine Hero Section visuals if necessary.
-3. Verify profile image and animations.
-4. Test desktop, tablet, and mobile layouts.
-5. Run the final production build.
-6. Commit and push the completed Hero Section milestone.
-7. Continue with About Section development.
 
 ---
 
@@ -154,9 +276,13 @@ Development is being completed incrementally. Each milestone is implemented, tes
 ### Phase 04 — Website Sections
 
 - [x] Hero Section initial implementation
-- [ ] Hero Section final verification and refinement
-- [ ] About Section
-- [ ] Skills Section
+- [x] Hero Section CSS implementation
+- [x] About Section initial implementation
+- [x] Skills Section implementation
+- [x] Skills Section responsive styling
+- [x] Skills Section main page integration
+- [ ] Hero Section visual refinement
+- [ ] About Section visual refinement
 - [ ] Projects Section
 - [ ] Education Section
 - [ ] Certificates Section
@@ -169,32 +295,45 @@ Development is being completed incrementally. Each milestone is implemented, tes
 - [x] Profile picture animation
 - [x] Skip Navigation support
 - [x] Reduced Motion support
+- [x] Skills card hover interactions
 - [ ] Complete responsive refinement
 - [ ] Complete accessibility improvements
-- [ ] Complete animation implementation
+- [ ] Complete animation refinement
 - [ ] Cross-browser testing
 - [ ] Performance optimization
-- [ ] Production build verification
+- [ ] Final production build verification
 - [ ] Cloudflare Pages deployment
 
-Note: Completed items represent implemented development milestones. Additional testing and refinement may still be required.
+Note: Completed items represent implemented milestones. Additional browser testing, refinement, and integration checks may still be required.
 
 ---
 
 ## Design Guidelines
 
-- Primary color: `#026372`
-- Primary hover: `#034D59`
-- Secondary color: `#0E8492`
-- Accent color: `#18B6A4`
-- Supporting colors: Navy, black, blue, and teal
+### Color Palette
+
+| Token         | Color     |
+| ------------- | --------- |
+| Primary       | `#026372` |
+| Primary Hover | `#034D59` |
+| Secondary     | `#0E8492` |
+| Accent        | `#18B6A4` |
+
+Supporting colors include navy, black, blue, and teal.
+
+### Design Principles
+
+- Professional and modern visual identity
 - Light and dark themes
-- Professional typography
+- Consistent typography
 - Consistent spacing
-- Accessible contrast
+- Accessible color contrast
+- Clean card-based layouts
+- Subtle hover interactions
 - Smooth transitions
-- Subtle and purposeful animations
+- Purposeful animations
 - Professional circular profile picture
+- Consistent section alignment
 
 ### Responsive Requirements
 
@@ -252,6 +391,12 @@ npm install
 npm run dev
 ```
 
+Default local development address:
+
+```text
+http://localhost:5173
+```
+
 ### Production Build
 
 ```bash
@@ -262,6 +407,12 @@ npm run build
 
 ```bash
 npm run preview
+```
+
+Default local preview address:
+
+```text
+http://localhost:4173
 ```
 
 ---
@@ -287,8 +438,11 @@ Every feature must follow this workflow:
 
 ```bash
 git status
+
 git add .
+
 git commit -m "type(scope): description"
+
 git push origin main
 ```
 
@@ -298,9 +452,9 @@ Use small, descriptive commits. Avoid combining unrelated changes.
 
 ## Important Development Rules
 
-1. Keep HTML, CSS, JavaScript, and JSON separate.
-2. Do not place all website markup inside index.html.
-3. Keep each major HTML section in its own partial.
+1. Keep HTML, CSS, JavaScript, and structured data separate.
+2. Do not place all website markup inside `index.html`.
+3. Keep each major website section in its own HTML partial.
 4. Keep CSS organized by responsibility.
 5. Use JavaScript ES modules.
 6. Avoid unnecessary files and abstractions.
@@ -310,15 +464,17 @@ Use small, descriptive commits. Avoid combining unrelated changes.
 10. Keep documentation synchronized with actual development.
 11. Never mark unfinished functionality as completed.
 12. Follow the owner's requested development order.
+13. Maintain a clean and scalable architecture.
+14. Commit each meaningful development milestone separately.
 
 ---
 
 ## Documentation
 
-| File              | Responsibility                                   |
-| ----------------- | ------------------------------------------------ |
-| `README.md`       | Project overview and development progress        |
-| `ARCHITECTURE.md` | Technical architecture and implementation status |
+| File              | Responsibility                                                            |
+| ----------------- | ------------------------------------------------------------------------- |
+| `README.md`       | Project overview, setup instructions, and development progress            |
+| `ARCHITECTURE.md` | Technical architecture, file responsibilities, and implementation details |
 
 Both documents must be updated after meaningful development milestones.
 
@@ -326,9 +482,11 @@ Both documents must be updated after meaningful development milestones.
 
 ## Deployment
 
-Planned deployment platform: Cloudflare Pages.
+**Planned deployment platform:** Cloudflare Pages.
 
 Deployment will be configured after development, integration testing, and production build verification.
+
+The long-term goal is to maintain a publicly accessible portfolio website with an easy-to-update development and deployment workflow.
 
 ---
 
@@ -336,19 +494,32 @@ Deployment will be configured after development, integration testing, and produc
 
 For future development sessions:
 
-- Repository: `https://github.com/aljamiio/personal-portfolio`
-- Branch: `main`
-- Current development status: Hero Section implemented; final verification and commit pending.
-- Last implemented feature: Professional Hero Section with circular profile picture and CSS animations.
-- Profile image: `public/images/profile.png`
-- Next immediate task: Final Hero Section browser verification and Git commit.
-- Next website section: About Section.
+- **Repository:** https://github.com/aljamiio/personal-portfolio
+- **Branch:** `main`
+- **Remote:** `origin/main`
+- **Current development status:** Project foundation, Hero Section, About Section, and Skills Section implemented.
+- **Latest implemented feature:** Skills Section with responsive card layout and left-aligned section heading.
+- **Latest integration:** Skills Section included in `index.html`.
+- **Stylesheet entry point:** `src/css/main.css`
+- **JavaScript entry point:** `src/js/main.js`
+- **Next planned development milestone:** Education Section.
+- **Future refinement:** Hero and About Sections will receive additional visual improvements.
 
-**Important:**
+### Important Instructions for Future Development
 
-First inspect the actual repository and Git history. Verify the latest progress before modifying any files. Do not assume that the planned architecture and actual file structure are identical.
+1. First inspect the actual repository and Git history.
+2. Verify the latest progress before modifying any files.
+3. Review existing architecture before creating new files.
+4. Do not unnecessarily modify completed sections.
+5. Implement one small step at a time.
+6. Provide complete code for modified files.
+7. Verify each change before committing.
+8. Keep README.md and ARCHITECTURE.md synchronized.
+9. Preserve the existing design system and coding conventions.
 
-Do not skip unfinished Hero Section verification or start another section before the current milestone is completed.
+**Development Order:**
+
+Continue with the Education Section unless the owner requests a different development priority.
 
 ---
 
