@@ -1,0 +1,266 @@
+
+/* =========================================
+   DEVELOPER CONSOLE
+   Project: Personal Portfolio Website
+   Purpose: Developer Code Window Styling
+========================================= */
+
+.developer-console {
+    --console-bg: #081315;
+    --console-border: rgba(24, 182, 164, 0.28);
+    --console-text: #D9E8EC;
+    --console-muted: #65858D;
+    --console-accent: #18B6A4;
+
+    width: 100%;
+    max-width: 480px;
+
+    background: var(--console-bg);
+    border: 1px solid var(--console-border);
+    border-radius: 14px;
+
+    overflow: hidden;
+    position: relative;
+
+    font-family: "Fira Code", "Consolas", monospace;
+
+    box-shadow:
+        0 0 25px rgba(2, 99, 114, 0.08),
+        inset 0 0 20px rgba(24, 182, 164, 0.025);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Console Hover Effect */
+
+.developer-console:hover {
+    border-color: rgba(24, 182, 164, 0.5);
+
+    box-shadow:
+        0 0 30px rgba(24, 182, 164, 0.1),
+        inset 0 0 20px rgba(24, 182, 164, 0.04);
+
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   CONSOLE HEADER
+========================================= */
+
+.console-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 42px;
+    padding: 0 16px;
+
+    background: rgba(255, 255, 255, 0.015);
+
+    border-bottom: 1px solid var(--console-border);
+}
+
+.console-window-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.console-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+}
+
+.console-dot-red {
+    background: #E47777;
+}
+
+.console-dot-yellow {
+    background: #D9B56C;
+}
+
+.console-dot-green {
+    background: #6ABDA4;
+}
+
+.console-file-name {
+    color: var(--console-muted);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================
+   CONSOLE EDITOR
+========================================= */
+
+.console-editor {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    padding: 24px 20px;
+}
+
+.console-code-line {
+    display: grid;
+
+    grid-template-columns: 24px minmax(0, 1fr);
+
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.console-line-number {
+    color: #50737B;
+
+    font-size: 11px;
+    text-align: right;
+
+    user-select: none;
+}
+
+.console-code-line code {
+    color: var(--console-text);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    white-space: pre;
+}
+
+/* =========================================
+   SYNTAX HIGHLIGHTING
+========================================= */
+
+.syntax-keyword {
+    color: #6AD5D0;
+}
+
+.syntax-string {
+    color: #E7B66C;
+}
+
+/* =========================================
+   CONSOLE FOOTER
+========================================= */
+
+.console-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 0 20px 20px;
+}
+
+.console-progress-track {
+    position: relative;
+
+    flex: 1;
+
+    height: 2px;
+
+    background: rgba(24, 182, 164, 0.25);
+
+    overflow: hidden;
+}
+
+.console-progress-indicator {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 30%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #0E8492,
+        #18B6A4,
+        #8CE5D8
+    );
+
+    box-shadow: 0 0 8px rgba(24, 182, 164, 0.6);
+
+    animation: console-progress 3s ease-in-out infinite;
+}
+
+.console-status {
+    color: var(--console-muted);
+
+    font-size: 8px;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+/* =========================================
+   PROGRESS ANIMATION
+========================================= */
+
+@keyframes console-progress {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(120%);
+    }
+
+    100% {
+        transform: translateX(350%);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 480px) {
+    .console-editor {
+        gap: 12px;
+        padding: 20px 14px;
+    }
+
+    .console-code-line {
+        gap: 8px;
+    }
+
+    .console-code-line code {
+        font-size: 10px;
+    }
+
+    .console-footer {
+        padding: 0 14px 16px;
+    }
+
+    .console-status {
+        font-size: 7px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .developer-console,
+    .developer-console:hover {
+        transition: none;
+        transform: none;
+    }
+
+    .console-progress-indicator {
+        animation: none;
+    }
+}
