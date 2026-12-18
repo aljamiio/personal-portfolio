@@ -28,6 +28,7 @@
 .education-section .section-eyebrow {
     display: inline-block;
     margin-bottom: 0.75rem;
+
     color: var(--color-primary);
     font-size: 0.875rem;
     font-weight: 600;
@@ -194,6 +195,10 @@
 ============================== */
 
 @media (max-width: 767px) {
+
+    .education-section {
+        padding-block: var(--section-padding-mobile);
+    }
 
     .education-section .section-header {
         margin-bottom: 2.5rem;

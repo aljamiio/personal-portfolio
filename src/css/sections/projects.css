@@ -28,6 +28,7 @@
 .projects-section .section-eyebrow {
     display: inline-block;
     margin-bottom: 0.75rem;
+
     color: var(--color-primary);
     font-size: 0.875rem;
     font-weight: 600;
@@ -54,10 +55,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     max-width: 720px;
     min-height: 300px;
     margin-inline: auto;
     padding: 3rem 2rem;
+
     text-align: center;
 
     background: var(--color-surface);
@@ -101,6 +104,7 @@
 
 .projects-empty-title {
     margin-bottom: 0.875rem;
+
     color: var(--color-heading);
     font-size: clamp(1.25rem, 3vw, 1.5rem);
     font-weight: 700;
@@ -118,6 +122,10 @@
 ============================== */
 
 @media (max-width: 767px) {
+
+    .projects-section {
+        padding-block: var(--section-padding-mobile);
+    }
 
     .projects-section .section-header {
         margin-bottom: 2.5rem;

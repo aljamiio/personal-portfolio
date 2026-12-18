@@ -65,6 +65,8 @@
     --spacing-xl: 32px;
     --spacing-2xl: 48px;
     --spacing-3xl: 64px;
+    --section-padding: 5rem;
+    --section-padding-mobile: 3.5rem;
 
     /* ==============================
        Border Radius
