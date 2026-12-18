@@ -1,0 +1,257 @@
+
+/* =========================================
+   EDUCATION SECTION
+   Project: Personal Portfolio Website
+   Purpose: Academic Background Styling
+========================================= */
+
+
+/* ==============================
+   Education Section
+============================== */
+
+.education-section {
+    padding-block: var(--section-padding);
+}
+
+
+/* ==============================
+   Section Header
+============================== */
+
+.education-section .section-header {
+    max-width: 700px;
+    margin-bottom: 3.5rem;
+    text-align: left;
+}
+
+.education-section .section-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--color-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.education-section .section-title {
+    margin-bottom: 1rem;
+}
+
+.education-section .section-description {
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   Education Content
+============================== */
+
+.education-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
+
+
+/* ==============================
+   Education Card
+============================== */
+
+.education-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.75rem;
+
+    padding: 2.25rem;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+.education-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 6%);
+}
+
+
+/* ==============================
+   Education Icon
+============================== */
+
+.education-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+    border-radius: 1rem;
+}
+
+
+/* ==============================
+   Education Details
+============================== */
+
+.education-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.education-level {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.education-degree {
+    margin-bottom: 0.75rem;
+
+    color: var(--color-heading);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.education-institution {
+    margin-bottom: 1rem;
+
+    color: var(--color-primary);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.education-description {
+    max-width: 650px;
+    margin-bottom: 1.75rem;
+
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   Academic Information
+============================== */
+
+.education-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.education-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    min-width: 130px;
+    padding: 0.875rem 1rem;
+
+    background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+    border-radius: 0.75rem;
+}
+
+.education-meta-label {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.education-meta-value {
+    color: var(--color-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   Responsive Layout
+============================== */
+
+@media (max-width: 767px) {
+
+    .education-section .section-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .education-card {
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.5rem;
+        border-radius: 1rem;
+    }
+
+    .education-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .education-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .education-degree {
+        font-size: 1.2rem;
+    }
+
+    .education-institution {
+        font-size: 1rem;
+    }
+
+    .education-description {
+        font-size: 0.9rem;
+    }
+
+    .education-meta {
+        gap: 0.75rem;
+    }
+
+    .education-meta-item {
+        flex: 1;
+        min-width: 110px;
+    }
+
+}
+
+
+/* ==============================
+   Reduced Motion Accessibility
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .education-card {
+        transition: none;
+    }
+
+    .education-card:hover {
+        transform: none;
+    }
+
+}
