@@ -1,0 +1,391 @@
+
+/* =========================================
+   CONTACT SECTION
+   Project: Personal Portfolio Website
+   Purpose: Contact Section Styling
+========================================= */
+
+
+/* =========================================
+   CONTACT SECTION LAYOUT
+========================================= */
+
+.contact-section {
+    padding: 6rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   CONTACT SECTION HEADER
+========================================= */
+
+.contact-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 3.5rem;
+}
+
+.contact-header .section-subtitle {
+    margin-bottom: 0.75rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.contact-header .section-title {
+    margin-bottom: 1rem;
+    color: var(--color-heading);
+}
+
+.contact-description {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   CONTACT CONTENT
+========================================= */
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+
+/* =========================================
+   CONTACT INFORMATION
+========================================= */
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    padding: 1.5rem;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-secondary);
+
+    box-shadow: 0 10px 25px rgba(2, 99, 114, 0.08);
+}
+
+
+/* =========================================
+   CONTACT ICON
+========================================= */
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 3.5rem;
+    height: 3.5rem;
+
+    color: var(--color-primary);
+    background-color: rgba(2, 99, 114, 0.08);
+
+    border-radius: 0.75rem;
+
+    font-size: 1.5rem;
+}
+
+
+/* =========================================
+   CONTACT CARD TEXT
+========================================= */
+
+.contact-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.contact-info-title {
+    color: var(--color-heading);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.contact-info-value {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   CONTACT LINKS
+========================================= */
+
+.contact-link {
+    color: var(--color-primary);
+    text-decoration: none;
+
+    transition: color 0.25s ease;
+}
+
+.contact-link:hover {
+    color: var(--color-primary-hover);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+
+    margin-top: 1rem;
+}
+
+.contact-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 3rem;
+    height: 3rem;
+
+    color: var(--color-heading);
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.contact-social-link:hover {
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   CONTACT MESSAGE CARD
+========================================= */
+
+.contact-message {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 2.5rem;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+}
+
+.contact-message-title {
+    margin-bottom: 1rem;
+
+    color: var(--color-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.contact-message-description {
+    color: var(--color-text);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   CONTACT BUTTON
+========================================= */
+
+.contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    width: fit-content;
+
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.75rem;
+
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+
+    border: 1px solid var(--color-primary);
+    border-radius: 0.6rem;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.contact-button:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(2, 99, 114, 0.15);
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.contact-link:focus-visible,
+.contact-social-link:focus-visible,
+.contact-button:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablet */
+
+@media (max-width: 768px) {
+
+    .contact-section {
+        padding: 4.5rem 0;
+    }
+
+    .contact-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .contact-message {
+        padding: 2rem;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .contact-section {
+        padding: 3.5rem 0;
+    }
+
+    .contact-header {
+        margin-bottom: 2rem;
+    }
+
+    .contact-description {
+        font-size: 0.95rem;
+    }
+
+    .contact-info-card {
+        gap: 1rem;
+        padding: 1.25rem;
+    }
+
+    .contact-icon {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.25rem;
+    }
+
+    .contact-info-value {
+        font-size: 0.85rem;
+    }
+
+    .contact-message {
+        padding: 1.5rem;
+    }
+
+    .contact-message-title {
+        font-size: 1.3rem;
+    }
+
+    .contact-button {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-info-card,
+    .contact-link,
+    .contact-social-link,
+    .contact-button {
+        transition: none;
+    }
+
+    .contact-info-card:hover,
+    .contact-social-link:hover,
+    .contact-button:hover {
+        transform: none;
+    }
+
+}
