@@ -11,8 +11,9 @@
 ========================================= */
 
 .site-header {
-    position: relative;
-    z-index: 100;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 
     width: 100%;
 
@@ -23,7 +24,6 @@
         background-color var(--transition-base),
         border-color var(--transition-base);
 }
-
 
 /* =========================================
    2. HEADER CONTAINER
