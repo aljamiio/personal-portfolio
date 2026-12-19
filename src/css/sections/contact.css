@@ -24,14 +24,28 @@
 
 
 /* =========================================
-   2. CONTACT SECTION HEADER
+   2. MAIN CONTACT GRID
+========================================= */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+
+    align-items: start;
+
+    gap: 4rem;
+}
+
+
+/* =========================================
+   3. CONTACT SECTION HEADER
 ========================================= */
 
 .contact-header {
-    max-width: 700px;
-    margin: 0 auto 3.5rem;
+    max-width: 480px;
+    margin: 0;
 
-    text-align: center;
+    text-align: left;
 }
 
 .contact-header .section-eyebrow {
@@ -63,15 +77,11 @@
 
 
 /* =========================================
-   3. CONTACT CONTENT
+   4. CONTACT CONTENT
 ========================================= */
 
 .contact-content {
-    display: grid;
-    grid-template-columns: 1fr;
-
-    max-width: 850px;
-    margin: 0 auto;
+    min-width: 0;
 }
 
 .contact-info {
@@ -83,7 +93,7 @@
 
 
 /* =========================================
-   4. CONTACT MESSAGE CARD
+   5. CONTACT MESSAGE CARD
 ========================================= */
 
 .contact-message {
@@ -129,7 +139,7 @@
 
 
 /* =========================================
-   5. CONTACT EMAIL BUTTON
+   6. CONTACT EMAIL BUTTON
 ========================================= */
 
 .contact-button {
@@ -179,19 +189,19 @@
 
 
 /* =========================================
-   6. CONTACT DETAILS
+   7. CONTACT DETAILS
 ========================================= */
 
+/* Contact Details */
 .contact-details {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
 }
 
 
 /* =========================================
-   7. CONTACT INFORMATION CARDS
+   8. CONTACT INFORMATION CARDS
 ========================================= */
 
 .contact-info-card {
@@ -224,7 +234,7 @@
 
 
 /* =========================================
-   8. CONTACT ICON
+   9. CONTACT ICON
 ========================================= */
 
 .contact-icon {
@@ -248,7 +258,7 @@
 
 
 /* =========================================
-   9. CONTACT CARD TEXT
+   10. CONTACT CARD TEXT
 ========================================= */
 
 .contact-info-text {
@@ -282,7 +292,7 @@
 
 
 /* =========================================
-   10. CONTACT LINKS
+   11. CONTACT LINKS
 ========================================= */
 
 .contact-link {
@@ -301,137 +311,10 @@
 
 
 /* =========================================
-   11. SOCIAL MEDIA SECTION
-========================================= */
-
-.contact-socials {
-    display: flex;
-    flex-direction: column;
-
-    gap: 1.1rem;
-
-    margin-top: 0.5rem;
-}
-
-.contact-socials .contact-info-title {
-    font-size: 1.1rem;
-}
-
-
-/* =========================================
-   12. SOCIAL MEDIA LINKS CONTAINER
-========================================= */
-
-.contact-social-links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 1rem;
-}
-
-
-/* =========================================
-   13. SOCIAL MEDIA ICON BUTTONS
-========================================= */
-
-.contact-social-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 3.5rem;
-    height: 3.5rem;
-
-    color: var(--color-heading);
-
-    background-color: var(--color-surface);
-
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-
-    text-decoration: none;
-
-    transition:
-        color 0.3s ease,
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-
-/* SVG Logo */
-
-.contact-social-link svg {
-    display: block;
-
-    width: 1.35rem;
-    height: 1.35rem;
-
-    flex-shrink: 0;
-
-    transition: transform 0.3s ease;
-}
-
-
-/* =========================================
-   14. BRAND-SPECIFIC HOVER EFFECTS
-========================================= */
-
-/* GitHub */
-
-.contact-social-link:nth-child(1):hover {
-    color: #FFFFFF;
-
-    background-color: #24292F;
-    border-color: #24292F;
-
-    box-shadow: 0 6px 18px rgba(36, 41, 47, 0.2);
-}
-
-
-/* LinkedIn */
-
-.contact-social-link:nth-child(2):hover {
-    color: #FFFFFF;
-
-    background-color: #0A66C2;
-    border-color: #0A66C2;
-
-    box-shadow: 0 6px 18px rgba(10, 102, 194, 0.2);
-}
-
-
-/* Twitter / X */
-
-.contact-social-link:nth-child(3):hover {
-    color: #FFFFFF;
-
-    background-color: #000000;
-    border-color: #000000;
-
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-}
-
-
-/* Social Icon Hover Animation */
-
-.contact-social-link:hover {
-    transform: translateY(-4px);
-}
-
-.contact-social-link:hover svg {
-    transform: scale(1.1);
-}
-
-
-/* =========================================
-   15. KEYBOARD ACCESSIBILITY
+   12. KEYBOARD ACCESSIBILITY
 ========================================= */
 
 .contact-link:focus-visible,
-.contact-social-link:focus-visible,
 .contact-button:focus-visible {
 
     outline: 3px solid var(--color-secondary);
@@ -440,7 +323,30 @@
 
 
 /* =========================================
-   16. TABLET RESPONSIVE DESIGN
+   13. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+
+        gap: 3rem;
+    }
+
+    .contact-header {
+        max-width: 650px;
+    }
+
+    .contact-content {
+        max-width: 700px;
+    }
+
+}
+
+
+/* =========================================
+   14. MOBILE RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 768px) {
@@ -449,12 +355,8 @@
         padding: 4.5rem 0;
     }
 
-    .contact-header {
-        margin-bottom: 2.5rem;
-    }
-
-    .contact-content {
-        max-width: 650px;
+    .contact-layout {
+        gap: 2.5rem;
     }
 
     .contact-message {
@@ -469,17 +371,13 @@
 
 
 /* =========================================
-   17. MOBILE RESPONSIVE DESIGN
+   15. SMALL MOBILE RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 480px) {
 
     .contact-section {
         padding: 3.5rem 0;
-    }
-
-    .contact-header {
-        margin-bottom: 2rem;
     }
 
     .contact-description {
@@ -525,20 +423,11 @@
         font-size: 0.85rem;
     }
 
-    .contact-social-links {
-        gap: 0.85rem;
-    }
-
-    .contact-social-link {
-        width: 3.25rem;
-        height: 3.25rem;
-    }
-
 }
 
 
 /* =========================================
-   18. REDUCED MOTION ACCESSIBILITY
+   16. REDUCED MOTION ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -546,20 +435,13 @@
     .contact-message,
     .contact-info-card,
     .contact-link,
-    .contact-button,
-    .contact-social-link,
-    .contact-social-link svg {
+    .contact-button {
         transition: none;
     }
 
     .contact-message:hover,
     .contact-info-card:hover,
-    .contact-button:hover,
-    .contact-social-link:hover {
-        transform: none;
-    }
-
-    .contact-social-link:hover svg {
+    .contact-button:hover {
         transform: none;
     }
 
