@@ -1,9 +1,9 @@
-
 /* =========================================
    NAVIGATION MODULE
    Project: Personal Portfolio Website
    Purpose: Navigation & Active Section Detection
 ========================================= */
+
 
 /**
  * Initialize navigation functionality.
@@ -19,6 +19,16 @@ export function initializeNavigation() {
     if (!navigationLinks.length) return;
 
     const menuToggle = document.querySelector("#mobile-menu-toggle");
+
+    const mobileBreakpoint = 768;
+
+    let scrollScheduled = false;
+
+
+    /* =========================================
+       1. MOBILE NAVIGATION
+    ========================================= */
+
 
     /**
      * Open mobile navigation.
@@ -40,6 +50,7 @@ export function initializeNavigation() {
 
     }
 
+
     /**
      * Close mobile navigation.
      */
@@ -60,17 +71,27 @@ export function initializeNavigation() {
 
     }
 
+
+    /**
+     * Check whether mobile menu is open.
+     */
+    function isMenuOpen() {
+
+        return navigation.classList.contains("is-open");
+
+    }
+
+
     /**
      * Toggle mobile navigation.
      */
     if (menuToggle) {
 
+        menuToggle.setAttribute("aria-expanded", "false");
+
         menuToggle.addEventListener("click", () => {
 
-            const isExpanded =
-                menuToggle.getAttribute("aria-expanded") === "true";
-
-            if (isExpanded) {
+            if (isMenuOpen()) {
                 closeMenu();
             } else {
                 openMenu();
@@ -80,40 +101,71 @@ export function initializeNavigation() {
 
     }
 
+
+    /* =========================================
+       2. NAVIGATION LINK EVENTS
+    ========================================= */
+
+
     /**
-     * Close menu after clicking navigation links.
+     * Close mobile menu after clicking a link.
      */
     navigationLinks.forEach((link) => {
 
-        link.addEventListener("click", closeMenu);
+        link.addEventListener("click", () => {
+
+            closeMenu();
+
+        });
 
     });
 
+
+    /* =========================================
+       3. KEYBOARD ACCESSIBILITY
+    ========================================= */
+
+
     /**
-     * Close menu using Escape key.
+     * Close mobile navigation using Escape.
      */
     document.addEventListener("keydown", (event) => {
 
-        if (event.key === "Escape") {
-            closeMenu();
+        if (event.key !== "Escape") return;
+
+        if (!isMenuOpen()) return;
+
+        closeMenu();
+
+        if (menuToggle) {
+            menuToggle.focus();
         }
 
     });
 
+
+    /* =========================================
+       4. RESPONSIVE NAVIGATION
+    ========================================= */
+
+
     /**
-     * Close menu when switching to desktop layout.
+     * Close mobile menu when switching to desktop.
      */
     window.addEventListener("resize", () => {
 
-        if (window.innerWidth > 768) {
+        if (window.innerWidth > mobileBreakpoint) {
             closeMenu();
         }
 
     });
 
-    /**
-     * Collect available page sections.
-     */
+
+    /* =========================================
+       5. COLLECT PAGE SECTIONS
+    ========================================= */
+
+
     const sections = Array.from(navigationLinks)
         .map((link) => {
 
@@ -123,12 +175,25 @@ export function initializeNavigation() {
                 return null;
             }
 
-            return document.querySelector(targetId);
+            const sectionId = targetId.slice(1);
+
+            if (!sectionId) {
+                return null;
+            }
+
+            return document.getElementById(sectionId);
 
         })
         .filter(Boolean);
 
+
     if (!sections.length) return;
+
+
+    /* =========================================
+       6. ACTIVE NAVIGATION LINK
+    ========================================= */
+
 
     /**
      * Update active navigation link.
@@ -143,59 +208,203 @@ export function initializeNavigation() {
             link.classList.toggle("active", isActive);
 
             if (isActive) {
+
                 link.setAttribute("aria-current", "location");
+
             } else {
+
                 link.removeAttribute("aria-current");
+
             }
 
         });
 
     }
 
+
+    /* =========================================
+       7. ACTIVE SECTION DETECTION
+    ========================================= */
+
+
     /**
-     * Observe sections while scrolling.
+     * Find the currently active section.
+     *
+     * Uses a viewport reference position instead
+     * of intersection ratios.
      */
-    const observer = new IntersectionObserver(
-        (entries) => {
+    function updateActiveSection() {
 
-            const visibleSections = entries
-                .filter((entry) => entry.isIntersecting)
-                .sort(
-                    (a, b) =>
-                        b.intersectionRatio - a.intersectionRatio
-                );
+        const viewportHeight = window.innerHeight;
 
-            if (visibleSections.length) {
-                setActiveLink(visibleSections[0].target.id);
+        const referencePosition = viewportHeight * 0.30;
+
+        let activeSection = null;
+
+        let closestSection = null;
+
+        let closestDistance = Infinity;
+
+
+        sections.forEach((section) => {
+
+            const rect = section.getBoundingClientRect();
+
+            const isAtReferencePosition =
+                rect.top <= referencePosition &&
+                rect.bottom > referencePosition;
+
+
+            if (isAtReferencePosition) {
+
+                activeSection = section;
+
+                return;
+
             }
 
-        },
-        {
-            root: null,
-            rootMargin: "-20% 0px -60% 0px",
-            threshold: [0, 0.25, 0.5, 0.75, 1]
+
+            const distance = Math.abs(
+                rect.top - referencePosition
+            );
+
+
+            if (distance < closestDistance) {
+
+                closestDistance = distance;
+
+                closestSection = section;
+
+            }
+
+        });
+
+
+        /**
+         * Handle reaching the bottom of the page.
+         */
+        const isAtPageBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2;
+
+
+        if (isAtPageBottom) {
+
+            activeSection = sections[sections.length - 1];
+
         }
-    );
 
-    sections.forEach((section) => {
-        observer.observe(section);
-    });
 
-    /**
-     * Set initial active navigation link.
-     */
-    const initialSection = window.location.hash
-        ? document.querySelector(window.location.hash)
-        : null;
+        /**
+         * Apply active navigation state.
+         */
+        const selectedSection =
+            activeSection || closestSection;
 
-    if (initialSection && sections.includes(initialSection)) {
+        if (selectedSection) {
 
-        setActiveLink(initialSection.id);
+            setActiveLink(selectedSection.id);
 
-    } else {
-
-        setActiveLink(sections[0].id);
+        }
 
     }
+
+
+    /* =========================================
+       8. SCROLL PERFORMANCE
+    ========================================= */
+
+
+    /**
+     * Schedule section detection using animation frame.
+     */
+    function handleScroll() {
+
+        if (scrollScheduled) return;
+
+        scrollScheduled = true;
+
+        window.requestAnimationFrame(() => {
+
+            updateActiveSection();
+
+            scrollScheduled = false;
+
+        });
+
+    }
+
+
+    window.addEventListener("scroll", handleScroll, {
+        passive: true
+    });
+
+
+    window.addEventListener("resize", handleScroll, {
+        passive: true
+    });
+
+
+    /* =========================================
+       9. INITIAL ACTIVE SECTION
+    ========================================= */
+
+
+    /**
+     * Set active section on initial page load.
+     */
+    function initializeActiveSection() {
+
+        const currentHash = window.location.hash;
+
+        const hashSection = currentHash
+            ? sections.find((section) => {
+
+                return `#${section.id}` === currentHash;
+
+            })
+            : null;
+
+
+        if (hashSection) {
+
+            setActiveLink(hashSection.id);
+
+        } else {
+
+            updateActiveSection();
+
+        }
+
+    }
+
+
+    initializeActiveSection();
+
+
+    /* =========================================
+       10. HASH CHANGE DETECTION
+    ========================================= */
+
+
+    /**
+     * Update active navigation when URL hash changes.
+     */
+    window.addEventListener("hashchange", () => {
+
+        const hashSection = sections.find((section) => {
+
+            return `#${section.id}` === window.location.hash;
+
+        });
+
+
+        if (hashSection) {
+
+            setActiveLink(hashSection.id);
+
+        }
+
+    });
 
 }
