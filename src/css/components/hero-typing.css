@@ -1,0 +1,61 @@
+
+/* =========================================
+   HERO TYPING ANIMATION
+   Project: Personal Portfolio Website
+   Purpose: Animated Hero Name
+========================================= */
+
+
+/* =========================================
+   1. TYPING TEXT
+========================================= */
+
+.hero__name {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+#hero-typing-text {
+    display: inline;
+}
+
+
+/* =========================================
+   2. TYPING CURSOR
+========================================= */
+
+.hero-typing-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--color-secondary);
+    font-weight: 400;
+
+    animation: hero-cursor-blink 0.8s steps(2, start) infinite;
+}
+
+
+/* =========================================
+   3. CURSOR ANIMATION
+========================================= */
+
+@keyframes hero-cursor-blink {
+
+    to {
+        visibility: hidden;
+    }
+
+}
+
+
+/* =========================================
+   4. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-typing-cursor {
+        animation: none;
+        opacity: 1;
+    }
+
+}
