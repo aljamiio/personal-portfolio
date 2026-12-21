@@ -2,23 +2,23 @@
 /* =========================================
    SCROLL REVEAL ANIMATION
    Project: Personal Portfolio Website
-   Purpose: Subtle Content Entrance Motion
+   Purpose: Smooth Entrance Transitions
 ========================================= */
 
 
 /* =========================================
-   1. REVEAL INITIAL STATE
+   1. INITIAL STATE
 ========================================= */
 
-[data-reveal] {
+.has-scroll-reveal [data-reveal] {
 
     opacity: 0;
 
-    transform: translateY(16px);
+    transform: translateY(24px);
 
     transition:
-        opacity 0.65s ease,
-        transform 0.65s ease;
+        opacity 0.7s ease,
+        transform 0.7s ease;
 
 }
 
@@ -27,7 +27,7 @@
    2. REVEALED STATE
 ========================================= */
 
-[data-reveal].is-revealed {
+.has-scroll-reveal [data-reveal].is-revealed {
 
     opacity: 1;
 
@@ -42,7 +42,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-    [data-reveal] {
+    .has-scroll-reveal [data-reveal] {
 
         opacity: 1;
 

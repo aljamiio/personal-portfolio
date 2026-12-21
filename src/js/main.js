@@ -14,6 +14,7 @@ import { initializeTheme } from "./modules/theme.js";
 import { initializeNavigation } from "./modules/navigation.js";
 import { initializeDeveloperConsole } from "./modules/developer-console.js";
 import { initializeHeroTyping } from "./modules/hero-typing.js";
+import { initializeScrollReveal } from "./modules/scroll-reveal.js";
 
 
 /* =========================================
@@ -59,6 +60,11 @@ function initializePortfolio() {
         {
             name: "Hero Typing",
             initialize: initializeHeroTyping
+        },
+
+        {
+            name: "Scroll Reveal",
+            initialize: initializeScrollReveal
         }
 
     ];

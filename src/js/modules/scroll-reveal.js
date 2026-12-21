@@ -2,7 +2,7 @@
 /* =========================================
    SCROLL REVEAL ANIMATION
    Project: Personal Portfolio Website
-   Purpose: Subtle Section Entrance Animation
+   Purpose: Scroll-Based Entrance Animation
 ========================================= */
 
 
@@ -18,15 +18,16 @@ const REVEAL_ROOT_MARGIN = "0px 0px -40px 0px";
 
 
 /* =========================================
-   2. INITIALIZATION
+   2. APPLICATION STATE
 ========================================= */
 
 let isInitialized = false;
 
 
-/**
- * Initialize scroll reveal animation.
- */
+/* =========================================
+   3. INITIALIZATION
+========================================= */
+
 export function initializeScrollReveal() {
 
     if (isInitialized) return;
@@ -37,37 +38,37 @@ export function initializeScrollReveal() {
 
     if (!revealElements.length) return;
 
-    isInitialized = true;
-
 
     /* =========================================
-       3. REDUCED MOTION SUPPORT
+       4. REDUCED MOTION SUPPORT
     ========================================= */
 
     const motionQuery = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     );
 
-    if (motionQuery.matches) {
+    if (
+        motionQuery.matches ||
+        !("IntersectionObserver" in window)
+    ) {
 
         revealElements.forEach((element) => {
-
             element.classList.add("is-revealed");
-
         });
 
-        return;
+        isInitialized = true;
 
+        return;
     }
 
 
     /* =========================================
-       4. INTERSECTION OBSERVER
+       5. INTERSECTION OBSERVER
     ========================================= */
 
     const observer = new IntersectionObserver(
 
-        (entries, observer) => {
+        (entries, observerInstance) => {
 
             entries.forEach((entry) => {
 
@@ -75,7 +76,7 @@ export function initializeScrollReveal() {
 
                 entry.target.classList.add("is-revealed");
 
-                observer.unobserve(entry.target);
+                observerInstance.unobserve(entry.target);
 
             });
 
@@ -90,13 +91,22 @@ export function initializeScrollReveal() {
 
 
     /* =========================================
-       5. OBSERVE ELEMENTS
+       6. ENABLE ANIMATION STYLES
+    ========================================= */
+
+    document.documentElement.classList.add(
+        "has-scroll-reveal"
+    );
+
+
+    /* =========================================
+       7. OBSERVE ELEMENTS
     ========================================= */
 
     revealElements.forEach((element) => {
-
         observer.observe(element);
-
     });
+
+    isInitialized = true;
 
 }
