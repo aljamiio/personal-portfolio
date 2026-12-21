@@ -1,0 +1,333 @@
+
+/* =========================================
+   FOOTER
+   Project: Personal Portfolio Website
+   Purpose: Footer Layout and Styling
+========================================= */
+
+
+/* =========================================
+   Footer Main
+========================================= */
+
+.site-footer {
+    position: relative;
+    padding-top: 80px;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer-container {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================
+   Footer Main Content
+========================================= */
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+    gap: 48px;
+    padding-bottom: 64px;
+}
+
+
+/* =========================================
+   Personal Branding
+========================================= */
+
+.footer-brand {
+    max-width: 340px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--color-heading);
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    text-decoration: none;
+}
+
+.footer-logo span {
+    color: var(--color-primary);
+}
+
+.footer-description {
+    max-width: 330px;
+    margin-bottom: 26px;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   Social Media Links
+========================================= */
+
+.footer-social-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    font-size: 16px;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-social-link:not(.is-placeholder):hover {
+    color: #ffffff;
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+}
+
+.footer-social-link.is-placeholder {
+    opacity: 0.5;
+    cursor: default;
+}
+
+
+/* =========================================
+   Footer Columns
+========================================= */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-heading {
+    position: relative;
+    margin-bottom: 24px;
+    color: var(--color-heading);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.footer-heading::after {
+    position: absolute;
+    bottom: -9px;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    content: "";
+}
+
+
+/* =========================================
+   Footer Navigation Links
+========================================= */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   Contact Information
+========================================= */
+
+.footer-contact-text {
+    max-width: 270px;
+    margin-bottom: 18px;
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-email {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 18px;
+    color: var(--color-primary);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-email:hover {
+    color: var(--color-secondary);
+}
+
+.footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-heading);
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        gap 0.3s ease;
+}
+
+.footer-contact-link:hover {
+    gap: 13px;
+    color: var(--color-primary);
+}
+
+
+/* =========================================
+   Footer Bottom
+========================================= */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 76px;
+    padding-block: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.footer-copyright {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.back-to-top:hover {
+    color: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   Tablet Responsive
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px 40px;
+    }
+
+    .footer-brand {
+        max-width: 400px;
+    }
+
+}
+
+
+/* =========================================
+   Mobile Responsive
+========================================= */
+
+@media (max-width: 640px) {
+
+    .site-footer {
+        padding-top: 60px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding-bottom: 45px;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding-block: 22px;
+    }
+
+    .footer-copyright {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   Reduced Motion Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-social-link,
+    .footer-links a,
+    .footer-email,
+    .footer-contact-link,
+    .back-to-top {
+        transition: none;
+    }
+
+    .footer-social-link:not(.is-placeholder):hover,
+    .footer-links a:hover,
+    .back-to-top:hover {
+        transform: none;
+    }
+
+}
